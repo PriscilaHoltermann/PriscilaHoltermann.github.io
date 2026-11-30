@@ -1,0 +1,601 @@
+---
+import Nexus from './Nexus.astro';
+import { content, profile } from '../data/content';
+import '../styles/global.css';
+import { createHash } from 'node:crypto';
+const { lang } = Astro.props as { lang: 'pt' | 'en' };
+const t = content[lang];
+const pt = lang === 'pt';
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(`${base}${lang}/`, Astro.site);
+const label = (a: string, b: string) => (pt ? a : b);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  inLanguage: t.lang,
+  url: canonical.href,
+  mainEntity: {
+    '@type': 'Person',
+    name: profile.name,
+    url: canonical.href,
+    sameAs: [profile.linkedin],
+    description: t.meta.description,
+    jobTitle: profile.role,
+  },
+};
+const schemaText = JSON.stringify(schema).replace(/</g, '\\u003c');
+const schemaHash = createHash('sha256').update(schemaText).digest('base64');
+---
+
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content={`default-src 'self'; script-src 'self' 'sha256-${schemaHash}'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'`}
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <link
+      rel="alternate"
+      hreflang="pt-BR"
+      href={new URL(`${base}pt/`, Astro.site)}
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href={new URL(`${base}en/`, Astro.site)}
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(`${base}pt/`, Astro.site)}
+    />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={pt ? 'pt_BR' : 'en_US'} />
+    <meta
+      property="og:image"
+      content={new URL(`${base}social-${lang}.png`, Astro.site)}
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <script type="application/ld+json" set:html={schemaText} />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      {label('Pular para o conteúdo', 'Skip to content')}
+    </a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a
+          class="wordmark"
+          href={`${base}${lang}/`}
+          aria-label="ph. — Priscila Holtermann"
+        >
+          <span class="monogram">
+            ph<span>.</span>
+          </span>
+          <span class="wordmark-name">
+            Priscila
+            <br />
+            Holtermann
+          </span>
+        </a>
+        <nav aria-label={label('Navegação principal', 'Main navigation')}>
+          <a href="#about">{label('Sobre', 'About')}</a>
+          <a href="#cases">{label('Projetos', 'Case studies')}</a>
+          <a href="#nexus">QAI Nexus</a>
+          <a href="#contact">{label('Contato', 'Contact')}</a>
+        </nav>
+        <div class="language" aria-label={label('Idioma', 'Language')}>
+          <a
+            href={`${base}pt/`}
+            hreflang="pt-BR"
+            lang="pt-BR"
+            aria-current={pt ? 'page' : undefined}
+          >
+            PT
+          </a>
+          <span>/</span>
+          <a
+            href={`${base}en/`}
+            hreflang="en"
+            lang="en"
+            aria-current={!pt ? 'page' : undefined}
+          >
+            EN
+          </a>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            {t.hero.eyebrow.split(' × ')[0]} <span>×</span>{' '}
+            {t.hero.eyebrow.split(' × ')[1]}
+          </p>
+          <p class="hero-name">{profile.name}</p>
+          <h1 id="hero-title">
+            <span class="hero-primary">{profile.role.split(' & ')[0]}</span>
+            <br />
+            <span class="hero-secondary">& {profile.role.split(' & ')[1]}</span>
+          </h1>
+          <p class="hero-statement">{t.hero.statement}</p>
+          <p class="hero-description">{t.hero.description}</p>
+          <div class="actions">
+            <a class="button primary" href="#cases">
+              {t.hero.explore}
+            </a>
+            <a
+              class="button secondary"
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+          </div>
+          <a
+            class="text-link resume"
+            href={`${base}resume-${lang}.pdf`}
+            download
+          >
+            {t.hero.resume} <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <div
+          class="hero-visual"
+          aria-label={label(
+            'Sistemas agênticos, qualidade e observabilidade conectados',
+            'Agentic systems, quality and observability connected',
+          )}
+          role="img"
+        >
+          <div class="visual-top">
+            <span>{t.hero.systemLabel}</span>
+            <span>PH / 2026</span>
+          </div>
+          <svg class="system-map" viewBox="0 0 520 470" aria-hidden="true">
+            <defs>
+              <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#54dccc" />
+                <stop offset="1" stop-color="#ab9afa" />
+              </linearGradient>
+            </defs>
+            <g class="gridlines">
+              <path d="M0 80H520M0 160H520M0 240H520M0 320H520M0 400H520M80 0V470M160 0V470M240 0V470M320 0V470M400 0V470M480 0V470" />
+            </g>
+            <g fill="none" stroke="url(#line)">
+              <path d="M260 85L425 190V335L260 430L95 335V190Z" opacity=".3" />
+              <path d="M260 30L475 160V370L260 465L45 370V160Z" opacity=".12" />
+              <path
+                d="M260 102V220M118 307L244 238M402 307L276 238"
+                stroke-width="2"
+              />
+              <circle cx="260" cy="230" r="65" opacity=".3" />
+              <circle
+                cx="260"
+                cy="230"
+                r="88"
+                stroke-dasharray="3 10"
+                opacity=".4"
+              />
+            </g>
+            <g fill="#101e30" stroke="#436173">
+              <rect x="179" y="57" width="162" height="66" rx="12" />
+              <rect x="20" y="305" width="184" height="66" rx="12" />
+              <rect x="316" y="305" width="184" height="66" rx="12" />
+            </g>
+            <circle cx="260" cy="230" r="47" fill="#102c35" stroke="#54dccc" />
+            <g text-anchor="middle" font-family="Arial,sans-serif">
+              <text
+                x="260"
+                y="237"
+                fill="#73edda"
+                font-size="23"
+                font-weight="700"
+              >
+                PH.
+              </text>
+              <text x="260" y="96" fill="#e1ebf3" font-size="16">
+                {label('Sistemas Agênticos', 'Agentic Systems')}
+              </text>
+              <text x="112" y="344" fill="#e1ebf3" font-size="16">
+                {label('Qualidade', 'Quality')}
+              </text>
+              <text x="408" y="344" fill="#e1ebf3" font-size="16">
+                {label('Observabilidade', 'Observability')}
+              </text>
+            </g>
+            <g fill="#72ead8">
+              <circle cx="260" cy="145" r="4" />
+              <circle cx="178" cy="275" r="4" />
+              <circle cx="342" cy="275" r="4" />
+            </g>
+          </svg>
+          <div class="visual-bottom">
+            <span>{t.hero.visualTagline}</span>
+            <span class="spark">✳</span>
+          </div>
+        </div>
+        <div class="hero-footer">
+          <span>{t.hero.tagline}</span>
+          <a href="#impact">
+            {label('Explore a engenharia', 'Explore the engineering')} ↓
+          </a>
+        </div>
+      </section>
+      <section class="impact band" id="impact" aria-labelledby="impact-title">
+        <div class="wrap">
+          <div class="section-heading compact">
+            <p class="eyebrow">
+              {label('IMPACTO DE ENGENHARIA', 'ENGINEERING IMPACT')}
+            </p>
+            <h2 id="impact-title">{t.impact.title}</h2>
+            <p>{t.impact.intro}</p>
+          </div>
+          <div class="metrics">
+            {t.impact.items.map((item) => (
+              <article>
+                <p class="metric-value">{item.value}</p>
+                <h3>{item.label}</h3>
+                <p>{item.detail}</p>
+                <span class="kind">{item.kind}</span>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section
+        class="wrap section about-grid"
+        id="about"
+        aria-labelledby="about-title"
+      >
+        <div class="about-identity">
+          <p class="eyebrow">
+            {label('VISÃO DE ENGENHARIA', 'ENGINEERING PERSPECTIVE')}
+          </p>
+          <h2 id="about-title">{t.about.title}</h2>
+          <figure class="portrait-frame">
+            <img
+              src={`${base}images/priscila-portrait.webp`}
+              alt={t.about.portraitAlt}
+              width="900"
+              height="1125"
+              fetchpriority="low"
+              decoding="async"
+            />
+          </figure>
+        </div>
+        <div class="about-copy">
+          {t.about.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+          <div class="principles">
+            {t.about.principles.map((principle) => (
+              <span>{principle}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section
+        class="wrap section"
+        id="expertise"
+        aria-labelledby="expertise-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">
+            {label('COMPETÊNCIAS TÉCNICAS', 'TECHNICAL EXPERTISE')}
+          </p>
+          <h2 id="expertise-title">{t.expertise.title}</h2>
+          <p>{t.expertise.intro}</p>
+        </div>
+        <div class="expertise-grid">
+          {t.expertise.groups.map((g) => (
+            <article>
+              <span class="expertise-icon" aria-hidden="true">
+                {g.title.includes('AI')
+                  ? '✳'
+                  : g.title.includes('Quality')
+                    ? '◇'
+                    : g.title.includes('Automation')
+                      ? '⌘'
+                      : g.title.includes('Performance')
+                        ? '↗'
+                        : g.title.includes('Data')
+                          ? '⌁'
+                          : '⌑'}
+              </span>
+              <h3>{g.title}</h3>
+              <p class="level">{g.level}</p>
+              <ul class="tags">
+                {g.items.map((i) => (
+                  <li>{i}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section
+        class="cases-section band"
+        id="cases"
+        aria-labelledby="cases-title"
+      >
+        <div class="wrap section">
+          <div class="section-heading">
+            <p class="eyebrow">
+              {label('ESTUDOS DE CASO', 'ENGINEERING CASE STUDIES')}
+            </p>
+            <h2 id="cases-title">{t.cases.title}</h2>
+            <p>{t.cases.intro}</p>
+          </div>
+          <div class="cases">
+            {t.cases.items.map((item, i) => (
+              <details class="case" open={i === 0}>
+                <summary>
+                  <div>
+                    <span class="case-tag">{item.tag}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.summary}</p>
+                  </div>
+                  <span class="case-toggle" aria-hidden="true">
+                    +
+                  </span>
+                </summary>
+                <div class="case-body">
+                  <div
+                    class="case-diagram"
+                    aria-label={t.cases.labels.architecture}
+                  >
+                    {item.architecture.map((s, j) => (
+                      <>
+                        <div>
+                          <span class="diagram-dot" aria-hidden="true"></span>
+                          {s}
+                        </div>
+                        {j < item.architecture.length - 1 && (
+                          <span class="connector" aria-hidden="true">
+                            ↓
+                          </span>
+                        )}
+                      </>
+                    ))}
+                  </div>
+                  <dl>
+                    {(
+                      [
+                        'context',
+                        'problem',
+                        'decisions',
+                        'tradeoffs',
+                        'quality',
+                        'result',
+                      ] as const
+                    ).map((key) => (
+                      <div class:list={[key === 'result' && 'case-result']}>
+                        <dt>{t.cases.labels[key]}</dt>
+                        <dd>{item[key]}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <ul class="tags case-tech">
+                    {item.technologies.map((v) => (
+                      <li>{v}</li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+      <Nexus lang={lang} />
+      <section
+        class="journey band"
+        id="journey"
+        aria-labelledby="journey-title"
+      >
+        <div class="wrap section">
+          <div class="section-heading">
+            <p class="eyebrow">
+              {label('TRAJETÓRIA PROFISSIONAL', 'PROFESSIONAL JOURNEY')}
+            </p>
+            <h2 id="journey-title">{t.journey.title}</h2>
+          </div>
+          <div class="timeline">
+            {t.journey.items.map((item) => (
+              <article>
+                <div class="timeline-meta">
+                  <span>{item.period}</span>
+                  <h3>{item.company}</h3>
+                  <p>{item.role}</p>
+                </div>
+                <div class="timeline-content">
+                  <p class="context">{item.context}</p>
+                  {item.projects && <p class="projects">{item.projects}</p>}
+                  {item.groups.length ? (
+                    item.groups.map((group) => (
+                      <div class="journey-group">
+                        <h4>{group.title}</h4>
+                        <ul>
+                          {group.items.map((point) => (
+                            <li>{point}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))
+                  ) : (
+                    <>
+                      <p>{item.problem}</p>
+                      <p>{item.solution}</p>
+                      <p class="timeline-result">{item.result}</p>
+                    </>
+                  )}
+                  {item.progression && (
+                    <p class="progression">{item.progression}</p>
+                  )}
+                  <ul class="tags">
+                    {item.technologies.map((s) => (
+                      <li>{s}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section
+        class="wrap section"
+        id="learning"
+        aria-labelledby="learning-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">
+            {label('APRENDIZADO CONTÍNUO', 'CONTINUOUS LEARNING')}
+          </p>
+          <h2 id="learning-title">{t.learning.title}</h2>
+          <p>{t.learning.intro}</p>
+        </div>
+        <article class="education-card">
+          <svg class="education-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M5 18 24 8l19 10-19 10L5 18Z" />
+            <path d="M13 23v10c5 6 17 6 22 0V23M43 19v13" />
+          </svg>
+          <div>
+            <p class="education-label">{t.learning.educationLabel}</p>
+            <h3>{t.learning.educationTitle}</h3>
+            <p class="education-institution">
+              {t.learning.educationInstitution}
+            </p>
+            <span>{t.learning.educationStatus}</span>
+          </div>
+        </article>
+        <div class="learning-block">
+          <h3>{t.learning.developmentTitle}</h3>
+          <div class="learning-grid">
+            {t.learning.items.map((i) => (
+              <article>
+                <h4>{i.title}</h4>
+                <p>{i.provider}</p>
+                <span>{i.status}</span>
+              </article>
+            ))}
+          </div>
+        </div>
+        <div class="languages-block">
+          <h3>{t.learning.languagesTitle}</h3>
+          <ul>
+            {t.learning.languages.split(' · ').map((language) => (
+              <li>{language}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <section
+        class="contact wrap"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
+        <p class="eyebrow">{label('VAMOS CONVERSAR', 'LET’S TALK')}</p>
+        <h2 id="contact-title">{t.contact.title}</h2>
+        <p>{t.contact.text}</p>
+        <div class="actions">
+          <a
+            href={profile.linkedin}
+            class="button primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.contact.linkedin}
+          </a>
+          <a
+            href={`${base}resume-${lang}.pdf`}
+            class="button secondary"
+            download
+          >
+            {t.hero.resume}
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <a
+        class="monogram"
+        href="#main"
+        aria-label={label('ph. — Voltar ao início', 'ph. — Back to top')}
+      >
+        ph<span>.</span>
+      </a>
+      <p>© 2026 Priscila Holtermann</p>
+      <span>
+        {label(
+          'Inteligência. Qualidade. Impacto.',
+          'Intelligence. Quality. Impact.',
+        )}
+      </span>
+    </footer>
+    <script>
+      // Materialise deferred sections before anchor navigation so their real
+      // heights are available to WebKit's scroll calculation.
+      function prepareAnchor(hash: string) {
+        if (!hash || hash === '#') return;
+        const target = document.getElementById(
+          decodeURIComponent(hash.slice(1)),
+        );
+        if (!target) return;
+        document
+          .querySelectorAll<HTMLElement>('main > section')
+          .forEach((section) => {
+            section.style.contentVisibility = 'visible';
+          });
+        // Reading geometry resolves layout before the browser follows the link.
+        target.getBoundingClientRect();
+      }
+      document
+        .querySelectorAll<HTMLAnchorElement>('a[href^="#"]')
+        .forEach((link) => {
+          link.addEventListener('click', () => prepareAnchor(link.hash));
+        });
+      if (location.hash) {
+        prepareAnchor(location.hash);
+        requestAnimationFrame(() =>
+          document
+            .getElementById(decodeURIComponent(location.hash.slice(1)))
+            ?.scrollIntoView(),
+        );
+      }
+      window.addEventListener('hashchange', () => prepareAnchor(location.hash));
+      document
+        .querySelectorAll<HTMLButtonElement>('[data-node]')
+        .forEach((button) =>
+          button.addEventListener('click', () => {
+            document
+              .querySelectorAll('[data-node]')
+              .forEach((node) => node.setAttribute('aria-pressed', 'false'));
+            button.setAttribute('aria-pressed', 'true');
+            const panel = document.querySelector('[data-node-detail]');
+            if (panel) {
+              panel.querySelector('strong')!.textContent =
+                button.dataset.title!;
+              panel.querySelector('p')!.textContent =
+                button.dataset.description!;
+              panel.querySelector('span')!.textContent = button.dataset.tools!;
+            }
+          }),
+        );
+    </script>
+  </body>
+</html>

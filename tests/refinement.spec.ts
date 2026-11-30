@@ -1,0 +1,211 @@
+import { test, expect } from '@playwright/test';
+
+// Editorial acceptance: exclusions target defensive claims, not ordinary negation
+// or accurate descriptions of planned work. Factual review remains a separate check.
+const defensiveCopy =
+  /não (?:foi (?:implementad[oa]|realizad[oa]|testad[oa])|há alegação|implica (?:sucesso|estabilidade)|sustenta ganho|são apresentad[oa]s como)|sem (?:ganho percentual|uso de IA atribuído|execução atribuída)|contrato terminou antes|no claim (?:of|is made)|not (?:implemented|performed|tested in production|presented as (?:delivered|completed))|does not (?:imply|establish|support) (?:100%|production stability|a comparable)|without (?:a )?measured percentage|no measured percentage|contract ended before/i;
+
+for (const language of ['pt', 'en'] as const) {
+  test.describe(`refinement ${language}`, () => {
+    test('AI positioning and public editorial narrative', async ({ page }) => {
+      await page.goto(`/${language}/`);
+      const heading = (await page.locator('h1').innerText())
+        .replace(/\s+/g, ' ')
+        .trim();
+      expect(heading).toBe('AI Engineer & Senior QA Engineer');
+      const title = await page.title();
+      expect(title.indexOf('AI Engineer')).toBeLessThan(
+        title.indexOf('Senior QA Engineer'),
+      );
+      await expect(page.locator('.hero .eyebrow')).toHaveText(
+        language === 'pt'
+          ? 'ENGENHARIA DE IA × ENGENHARIA DE QUALIDADE'
+          : 'AI ENGINEERING × QUALITY ENGINEERING',
+      );
+      await expect(page.locator('.hero-primary')).toHaveText('AI Engineer');
+      await expect(page.locator('.hero-secondary')).toContainText(
+        'Senior QA Engineer',
+      );
+      const heroColours = await page
+        .locator('#hero-title')
+        .evaluate((heading) => ({
+          primary: getComputedStyle(heading.querySelector('.hero-primary')!)
+            .color,
+          secondary: getComputedStyle(heading.querySelector('.hero-secondary')!)
+            .color,
+        }));
+      expect(heroColours.primary).not.toBe(heroColours.secondary);
+      await expect(page.locator('.hero-visual')).toContainText(
+        language === 'pt' ? 'Sistemas Agênticos' : 'Agentic Systems',
+      );
+      for (const section of await page.locator('main > section').all()) {
+        expect(await section.textContent()).not.toMatch(defensiveCopy);
+      }
+      await expect(page.locator('#nexus .status')).toHaveText(
+        language === 'pt' ? 'Em desenvolvimento' : 'In development',
+      );
+      await expect(page.locator('#nexus .nexus-note')).toHaveText(
+        language === 'pt'
+          ? 'Conheça a arquitetura e as capacidades previstas para a plataforma.'
+          : /architecture.*(?:planned|envisioned|proposed).*capabilities|(?:planned|envisioned|proposed).*architecture.*capabilities/i,
+      );
+    });
+
+    test('applied AI expertise and readable TQI delivery groups', async ({
+      page,
+    }) => {
+      await page.goto(`/${language}/`);
+      const expertise = page.locator('.expertise-grid > article');
+      await expect(expertise).toHaveCount(7);
+      await expect(expertise.nth(0).getByRole('heading')).toHaveText(
+        'AI & Agentic Engineering',
+      );
+      const context = expertise.filter({
+        has: page.getByRole('heading', {
+          name: 'Context & Prompt Engineering',
+          exact: true,
+        }),
+      });
+      await expect(context).toContainText('Context Engineering');
+      await expect(context).toContainText('Prompt Engineering');
+      await expect(context).not.toContainText(
+        /estudos|em desenvolvimento|studies|in development/i,
+      );
+      await expect(
+        expertise.filter({
+          has: page.getByRole('heading', {
+            name: 'AI Governance',
+            exact: true,
+          }),
+        }),
+      ).toContainText('Human-in-the-loop');
+      const tqi = page.locator('.timeline > article').filter({
+        has: page.getByRole('heading', { name: 'TQI', exact: true }),
+      });
+      for (const group of [
+        'AI & Agentic Engineering',
+        'Quality & Automation Engineering',
+        'Performance & Observability',
+      ]) {
+        await expect(
+          tqi.getByRole('heading', { name: group, exact: true }),
+        ).toHaveCount(1);
+      }
+      await expect(tqi).toContainText('188');
+      await expect(tqi).toContainText('MCP');
+      await expect(tqi).toContainText('Kiro');
+      await expect(tqi).toContainText('Pamcary');
+    });
+
+    test('six strategic impact cards preserve order and responsive layout', async ({
+      page,
+    }) => {
+      await page.goto(`/${language}/`);
+      const cards = page.locator('#impact .metrics > article');
+      await expect(cards).toHaveCount(6);
+      const highlights = await cards.locator('.metric-value').allTextContents();
+      expect(highlights).toEqual(
+        language === 'pt'
+          ? [
+              'MCP',
+              'Human-in-the-loop',
+              '≈30 features',
+              '≈30 mil',
+              '188 cenários',
+              'Do zero',
+            ]
+          : [
+              'MCP',
+              'Human-in-the-loop',
+              '≈30 features',
+              '≈30K',
+              '188 scenarios',
+              'From Scratch',
+            ],
+      );
+      await expect(page.locator('#impact')).not.toContainText(
+        /Entrega individual|Resultado colaborativo|Planejamento de qualidade|Individual delivery|Collaborative result|Quality planning/,
+      );
+      const positions = await cards.evaluateAll((elements) =>
+        elements.map((element) => {
+          const box = element.getBoundingClientRect();
+          return { left: box.left, right: box.right, top: box.top };
+        }),
+      );
+      if (page.viewportSize()!.width >= 761) {
+        expect(
+          new Set(positions.map((item) => Math.round(item.left))).size,
+        ).toBe(3);
+        expect(
+          new Set(positions.map((item) => Math.round(item.top))).size,
+        ).toBe(2);
+      }
+      if (page.viewportSize()!.width <= 600) {
+        expect(
+          new Set(positions.map((item) => Math.round(item.left))).size,
+        ).toBe(1);
+      }
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+    });
+
+    test('Nexus capability layout and working anchor destinations', async ({
+      page,
+    }) => {
+      await page.goto(`/${language}/`);
+      for (const id of ['about', 'cases', 'nexus', 'contact']) {
+        await page.locator(`header nav a[href="#${id}"]`).click();
+        await expect(page).toHaveURL(new RegExp(`#${id}$`));
+        await expect(page.locator(`#${id}`)).toBeInViewport();
+        const bounds = await page.evaluate((targetId) => {
+          const header = document
+            .querySelector('header')!
+            .getBoundingClientRect();
+          const target = document
+            .getElementById(targetId)!
+            .getBoundingClientRect();
+          return { headerBottom: header.bottom, targetTop: target.top };
+        }, id);
+        expect(bounds.targetTop).toBeGreaterThanOrEqual(
+          bounds.headerBottom - 1,
+        );
+      }
+      await page.locator('#nexus').scrollIntoViewIfNeeded();
+      const plan = page.locator('.nexus-plan');
+      const box = await plan.boundingBox();
+      expect(box).not.toBeNull();
+      const items = await plan.locator('li').evaluateAll((elements) =>
+        elements.map((element) => {
+          const box = element.getBoundingClientRect();
+          return {
+            left: box.left,
+            right: box.right,
+            top: box.top,
+            bottom: box.bottom,
+          };
+        }),
+      );
+      expect(items.length).toBeGreaterThan(3);
+      for (const item of items) {
+        expect(item.left).toBeGreaterThanOrEqual(box!.x - 1);
+        expect(item.right).toBeLessThanOrEqual(box!.x + box!.width + 1);
+      }
+      if (page.viewportSize()!.width < 600) {
+        for (let index = 1; index < items.length; index++) {
+          expect(Math.abs(items[index].left - items[0].left)).toBeLessThan(2);
+          expect(items[index].top).toBeGreaterThanOrEqual(
+            items[index - 1].bottom,
+          );
+        }
+      }
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+    });
+  });
+}

@@ -1,0 +1,1202 @@
+// Public editorial content. Updated from approved professional evidence and owner refinements.
+// Keep private sources and editorial audit notes outside public artifacts.
+export const profile = {
+  name: 'Priscila Holtermann',
+  role: 'AI Engineer & Senior QA Engineer',
+  linkedin: 'https://www.linkedin.com/in/priscila-holtermann',
+};
+
+export const content = {
+  pt: {
+    lang: 'pt-BR',
+    locale: 'pt_BR',
+    meta: {
+      title: 'Priscila Holtermann — AI Engineer & Senior QA Engineer',
+      description:
+        'Engenharia de IA aplicada a desafios reais: agentes, MCP, Context Engineering e automação inteligente, com experiência em Quality Engineering e sistemas críticos.',
+    },
+    nav: [
+      {
+        id: 'about',
+        label: 'Sobre',
+      },
+      {
+        id: 'cases',
+        label: 'Projetos',
+      },
+      {
+        id: 'nexus',
+        label: 'QAI Nexus',
+      },
+      {
+        id: 'journey',
+        label: 'Trajetória',
+      },
+      {
+        id: 'contact',
+        label: 'Contato',
+      },
+    ],
+    hero: {
+      eyebrow: 'ENGENHARIA DE IA × ENGENHARIA DE QUALIDADE',
+      title: 'Engenharia de IA',
+      accent: 'para transformar complexidade em soluções confiáveis.',
+      description:
+        'Desenvolvo agentes de IA, arquiteturas de automação e integrações inteligentes para resolver problemas reais de engenharia e negócio.',
+      explore: 'Explorar projetos',
+      resume: 'Baixar currículo',
+      tagline: 'Arquitetura, inovação e confiabilidade.',
+      statement:
+        'Engenharia de IA para transformar complexidade em soluções confiáveis.',
+      systemLabel: 'SISTEMA DE ENGENHARIA',
+      visualTagline: 'TECNOLOGIA COM PROPÓSITO. IMPACTO REAL.',
+    },
+    about: {
+      title: 'Da complexidade à inovação.',
+      paragraphs: [
+        'Ajudo times de engenharia a resolver problemas complexos por meio de agentes de IA, automação inteligente e integração de sistemas, transformando processos fragmentados em soluções confiáveis, escaláveis e orientadas a resultados.',
+        'Desenvolvo arquiteturas agênticas com MCP, Context Engineering, Prompt Engineering e skills especializadas, conectando ferramentas, dados e regras de negócio para automatizar fluxos de trabalho, reduzir retrabalho e apoiar decisões técnicas.',
+        'Minha trajetória em Quality Engineering e sistemas críticos sustenta uma abordagem de Engenharia de IA fundamentada em qualidade, observabilidade, segurança e governança.',
+        'Construo soluções que integram inteligência artificial ao ciclo de desenvolvimento de software, preservando o controle humano sobre decisões críticas e promovendo a evolução contínua dos processos de engenharia.',
+      ],
+      principles: [
+        'Contexto que orienta a inteligência',
+        'Integrações que conectam soluções',
+        'Governança nas decisões estratégicas',
+      ],
+      portraitAlt: 'Retrato profissional de Priscila Holtermann',
+    },
+    impact: {
+      title: 'Engenharia que gera impacto.',
+      intro:
+        'Capacidades técnicas conectadas a desafios complexos, sistemas críticos e resultados de negócio.',
+      items: [
+        {
+          value: 'MCP',
+          label: 'Arquitetura de agentes corporativos',
+          detail:
+            'Desenvolvimento de uma solução agêntica que integra ferramentas, centraliza conhecimento e automatiza processos de engenharia com segurança e governança.',
+          kind: 'AI Engineering & Agentic AI',
+        },
+        {
+          value: 'Human-in-the-loop',
+          label: 'Governança de sistemas agênticos',
+          detail:
+            'Arquitetura de agentes com permissões controladas, princípio do menor privilégio, engenharia de contexto e aprovação humana para operações críticas.',
+          kind: 'AI Governance & Security',
+        },
+        {
+          value: '≈30 features',
+          label: 'Modernização em 12 dias úteis',
+          detail:
+            'Migração de automações legadas em Ruby/Cucumber para Playwright e TypeScript, recuperando cenários de regressão e estruturando uma base modular e reutilizável.',
+          kind: 'Software Modernization',
+        },
+        {
+          value: '≈30 mil',
+          label: 'Fretes processados em 60 minutos',
+          detail:
+            'Engenharia de performance com k6 e investigação de gargalos por meio da correlação de métricas, logs e dados, orientando otimizações em sistemas de alta volumetria.',
+          kind: 'Performance & Observability',
+        },
+        {
+          value: '188 cenários',
+          label: 'Qualidade em sistemas bancários críticos',
+          detail:
+            'Estratégia de qualidade orientada a riscos, requisitos regulatórios e integrações financeiras em uma plataforma com volumetria operacional de aproximadamente 45 mil arquivos por dia.',
+          kind: 'Critical Systems Engineering',
+        },
+        {
+          value: 'Do zero',
+          label: 'Arquiteturas de automação escaláveis',
+          detail:
+            'Construção de frameworks com Playwright, Cypress e Robot Framework, aplicando modularidade, reutilização de componentes e padrões de engenharia de software.',
+          kind: 'Automation Architecture & SDET',
+        },
+      ],
+    },
+    expertise: {
+      title: 'Engenharia de IA, sustentada por qualidade.',
+      intro:
+        'Arquiteturas agênticas, contexto e governança conectados à automação, à performance e à confiabilidade dos sistemas.',
+      groups: [
+        {
+          title: 'AI & Agentic Engineering',
+          level: 'Soluções agênticas aplicadas',
+          items: [
+            'AI Agents · Agentic AI · Generative AI',
+            'Model Context Protocol (MCP)',
+            'Kiro · Codex',
+            'Agent Architecture · Skills Engineering',
+            'Tool Integration',
+          ],
+        },
+        {
+          title: 'Context & Prompt Engineering',
+          level: 'Contexto e instruções aplicados',
+          items: [
+            'Context Engineering · Prompt Engineering',
+            'Structured Instructions · Context Management',
+            'Tool Orchestration',
+          ],
+        },
+        {
+          title: 'AI Governance',
+          level: 'Governança aplicada',
+          items: [
+            'Human-in-the-loop · Least Privilege',
+            'Permission Management · Human Approval',
+            'Controlled Agent Execution',
+          ],
+        },
+        {
+          title: 'Quality Engineering',
+          level: 'Estratégia e qualidade de sistemas',
+          items: [
+            'SDET · Test Strategy · Risk-Based Testing',
+            'BDD / Gherkin · Shift-Left',
+            'API Testing · Integration Testing',
+            'End-to-End · Regression Testing',
+            'Requisitos · critérios de aceite',
+          ],
+        },
+        {
+          title: 'Automation Engineering',
+          level: 'Arquitetura de automação',
+          items: [
+            'Playwright · TypeScript',
+            'Cypress · JavaScript',
+            'Robot Framework · Selenium · Python',
+            'POM · fixtures · multiambiente',
+            'Bibliotecas próprias · reutilização',
+          ],
+        },
+        {
+          title: 'Performance & Observability',
+          level: 'Análise, investigação e dados',
+          items: [
+            'k6 · Locust · Load Testing',
+            'SQL · PostgreSQL · MySQL · DB2',
+            'Grafana · Splunk · AWS CloudWatch / ECS',
+            'Logs · APIs · estados transacionais',
+          ],
+        },
+        {
+          title: 'Security & DevSecOps',
+          level: 'Versionamento e formação complementar',
+          items: [
+            'Git · versionamento colaborativo',
+            'CI/CD · acompanhamento de pipelines',
+            'OWASP · API Security · DevSecOps',
+            'Least Privilege · segurança de dependências',
+          ],
+        },
+      ],
+    },
+    journey: {
+      title: 'Uma trajetória construída na prática.',
+      items: [
+        {
+          company: 'TQI',
+          role: 'Engenheiro de Software III',
+          period: 'Jul 2025 — Ago 2026',
+          context:
+            'Atuação em Engenharia de IA e Quality Engineering em projetos bancários, financeiros, logísticos e de seguros, desenvolvendo soluções para desafios complexos de integração, automação, performance e qualidade de sistemas críticos.',
+          problem:
+            'Integração de ferramentas, modernização de automações e investigação de sistemas críticos.',
+          solution:
+            'Arquiteturas agênticas com Kiro e MCP; frameworks Playwright e Cypress; testes de performance com k6 e estratégia de qualidade orientada a riscos.',
+          result:
+            'Solução corporativa de IA publicada e profissionais de QA capacitados; aproximadamente 30 features modernizadas em 12 dias úteis; processamento de aproximadamente 30 mil fretes em 60 minutos; 188 cenários planejados para o Helix SISBAJUD.',
+          technologies: [
+            'AI Agents',
+            'Kiro',
+            'MCP',
+            'Context Engineering',
+            'Prompt Engineering',
+            'Playwright',
+            'Cypress',
+            'TypeScript',
+            'k6',
+            'SQL',
+            'AWS CloudWatch',
+          ],
+          projects:
+            'Atuação em projetos estratégicos para Roadcard, CRDC e C6 Bank, incluindo sistemas da Pamcary no contexto da parceria com a Roadcard, além do desenvolvimento de uma solução corporativa de IA para otimização dos processos de engenharia.',
+          groups: [
+            {
+              title: 'AI & Agentic Engineering',
+              items: [
+                'Desenvolvi uma solução corporativa baseada em agentes de IA, Kiro e MCP, integrando ferramentas, APIs, documentação e bancos de dados.',
+                'Estruturei skills especializadas, engenharia de contexto e mecanismos de governança para automatizar processos de engenharia.',
+                'Publiquei a solução no Git corporativo e capacitei profissionais de QA para sua utilização, promovendo padronização, centralização e redução de retrabalho.',
+              ],
+            },
+            {
+              title: 'Quality & Automation Engineering',
+              items: [
+                'Arquitetura e desenvolvimento de frameworks de automação com Cypress, Playwright e TypeScript.',
+                'Modernização de aproximadamente 30 features de uma estrutura legada Ruby/Cucumber para Playwright em 12 dias úteis.',
+                'Estratégia de qualidade orientada a riscos em sistemas financeiros e bancários críticos, incluindo 188 cenários planejados para o Helix SISBAJUD.',
+              ],
+            },
+            {
+              title: 'Performance & Observability',
+              items: [
+                'Estruturação de testes de performance com k6, contemplando processamento de aproximadamente 30 mil fretes em 60 minutos.',
+                'Investigação de gargalos e falhas sistêmicas através da correlação de APIs, SQL, microserviços, logs e métricas de observabilidade.',
+                'Colaboração com equipes de desenvolvimento, infraestrutura e produto para resolução de problemas técnicos e evolução da qualidade das soluções.',
+              ],
+            },
+          ],
+        },
+        {
+          company: 'ContaÁgil',
+          role: 'Estagiária de Testes → Assistente de Testes → Analista QA Júnior',
+          period: 'Abr 2021 — Jun 2025',
+          context:
+            'Produtos contábeis, financeiros e administrativos. Única responsável pela qualidade dos produtos.',
+          problem:
+            'Validações manuais recorrentes e regras de negócio que exigiam conferência funcional, de APIs e de dados.',
+          solution:
+            'Framework Robot Framework/Selenium do zero, biblioteca Python para aplicações e arquivos Windows e participação nos refinamentos com critérios de aceite.',
+          result:
+            'Automações reutilizáveis e criação de leads reduzida de aproximadamente 5 minutos manuais para menos de 1 minuto automatizado, no fluxo específico.',
+          technologies: [
+            'Robot Framework',
+            'Selenium',
+            'Python',
+            'Postman',
+            'Swagger',
+            'SQL',
+          ],
+          progression:
+            'Evolução profissional: Estagiária de Testes (2021), Assistente de Testes (2022–2023) e Analista QA Júnior (2023–2025).',
+          groups: [],
+          projects: '',
+        },
+      ],
+    },
+    cases: {
+      title: 'Decisões de engenharia, em contexto.',
+      intro:
+        'Soluções, decisões técnicas e resultados em Engenharia de IA e qualidade. Diagramas conceituais conectam o problema à abordagem de engenharia.',
+      labels: {
+        context: 'Contexto',
+        problem: 'Problema',
+        architecture: 'Fluxo conceitual',
+        decisions: 'Decisões de engenharia',
+        tradeoffs: 'Estratégia de engenharia',
+        quality: 'Estratégia de qualidade',
+        result: 'Resultado',
+      },
+      items: [
+        {
+          id: 'corporate-ai',
+          title: 'Agentes corporativos & integração MCP',
+          tag: 'AI ENGINEERING',
+          summary:
+            'Arquitetura agêntica que conecta ferramentas, contexto e governança.',
+          context:
+            'Integração de inteligência artificial aos processos corporativos de engenharia de software na TQI.',
+          problem:
+            'Fragmentação de ferramentas, atividades repetitivas e descentralização do conhecimento técnico.',
+          architecture: [
+            'Contexto e skills',
+            'Agente Kiro',
+            'MCP e ferramentas',
+            'Revisão humana',
+          ],
+          decisions:
+            'Arquitetura agêntica com MCP, skills especializadas, Context Engineering e integração de ferramentas corporativas: Jira, Confluence, Postman e bancos de dados.',
+          tradeoffs:
+            'Organização de contexto e instruções estruturadas para conectar ferramentas, dados e regras de negócio em fluxos de engenharia.',
+          quality:
+            'Controle granular de permissões, princípio do menor privilégio e Human-in-the-loop para operações críticas, com aprovação humana nas atualizações.',
+          result:
+            'Solução publicada no Git corporativo, capacitação de profissionais de QA, centralização de ferramentas, padronização de processos e redução de retrabalho.',
+          technologies: [
+            'AI Agents',
+            'Kiro',
+            'MCP',
+            'Context Engineering',
+            'Prompt Engineering',
+            'Skills',
+            'Jira',
+            'Confluence',
+            'Postman',
+          ],
+        },
+        {
+          id: 'legacy-migration',
+          title: 'Do legado Ruby ao Playwright',
+          tag: 'AUTOMATION MODERNIZATION',
+          summary:
+            'Recuperação de escopo com uma arquitetura preparada para evoluir.',
+          context:
+            'Modernização da suíte Ruby/Cucumber/SitePrism no projeto Roadcard, pela TQI.',
+          problem:
+            'Recuperar features do legado e construir uma base de automação de destino.',
+          architecture: [
+            'Features legadas',
+            'Análise e migração',
+            'POM e fixtures',
+            'Testes Playwright',
+          ],
+          decisions:
+            'Adotei Playwright/TypeScript, POM, fixtures e configuração multiambiente, desacoplando páginas, dados e testes. IA e Playwright MCP apoiaram a análise e o desenvolvimento.',
+          tradeoffs:
+            'Separação entre páginas, dados e testes, com configuração multiambiente para organizar a manutenção e a evolução da suíte.',
+          quality:
+            'Separação de responsabilidades e reutilização para organizar a evolução da suíte e dos ambientes.',
+          result:
+            'Aproximadamente 30 features recuperadas em 12 dias úteis e arquitetura modernizada entregue.',
+          technologies: [
+            'Playwright',
+            'TypeScript',
+            'POM',
+            'Fixtures',
+            'Playwright MCP',
+          ],
+        },
+        {
+          id: 'performance',
+          title: 'Performance em fluxos de alto volume',
+          tag: 'PERFORMANCE ENGINEERING',
+          summary:
+            'Carga, investigação e novas execuções após ajustes dos times.',
+          context: 'Fluxos de frete no projeto Roadcard, pela TQI.',
+          problem:
+            'Avaliar comportamento sob carga e investigar travamentos, falhas de infraestrutura e gargalos.',
+          architecture: [
+            'Carga k6',
+            'Fluxos de frete',
+            'Logs e dados',
+            'Análise e nova execução',
+          ],
+          decisions:
+            'Estruturei testes de carga com k6, correlacionando métricas, logs, microserviços e dados transacionais para identificar gargalos e orientar ajustes de infraestrutura e desenvolvimento.',
+          tradeoffs:
+            'Investigação conjunta com desenvolvimento e infraestrutura, seguida por novas execuções após os ajustes para avaliar o comportamento dos fluxos de frete.',
+          quality:
+            'Execuções sucessivas após os ajustes dos times, com análise do comportamento e das falhas.',
+          result:
+            'Validação do processamento de aproximadamente 30 mil fretes em 60 minutos após ciclos de investigação, otimização e execução de testes de performance.',
+          technologies: ['k6', 'Logs', 'SQL', 'Microsserviços'],
+        },
+        {
+          id: 'critical-banking',
+          title: 'Qualidade em sistemas bancários críticos',
+          tag: 'RISK-BASED TESTING',
+          summary:
+            'Planejamento antecipado para processamento e rastreabilidade.',
+          context:
+            'Helix SISBAJUD no C6 Bank, como projeto da TQI; referência operacional de aproximadamente 45 mil arquivos por dia.',
+          problem:
+            'Definir uma estratégia que considerasse risco operacional e prazo regulatório antes da implementação.',
+          architecture: [
+            'Requisitos e riscos',
+            'Prioridades P0–P2',
+            'Cenários e critérios',
+            'Plano de evidências',
+          ],
+          decisions:
+            'Estruturei uma estratégia de qualidade orientada a riscos para um sistema bancário crítico, considerando processamento assíncrono, idempotência, concorrência, mecanismos de retry, rastreabilidade e requisitos regulatórios.',
+          tradeoffs:
+            'Priorização por risco operacional e prazo regulatório, com participação antecipada nas discussões de produto, negócio e engenharia.',
+          quality:
+            'Inventário de cenários com prioridades P0, P1 e P2, abrangendo processamento em lote, auditoria e SLAs.',
+          result:
+            'Definição da estratégia de qualidade e elaboração de 188 cenários de testes priorizados por criticidade, contemplando integrações bancárias em uma plataforma com volumetria operacional de aproximadamente 45 mil arquivos por dia.',
+          technologies: [
+            'Test Strategy',
+            'Risk-Based Testing',
+            'SISBAJUD',
+            'Requisitos',
+          ],
+        },
+        {
+          id: 'framework-architecture',
+          title: 'Arquitetura de frameworks de automação',
+          tag: 'QUALITY BY DESIGN',
+          summary:
+            'Reutilização, qualidade de código e automações construídas do zero.',
+          context:
+            'Framework Cypress/JavaScript no projeto CRDC, pela TQI. Experiência anterior com Robot Framework e Python na ContaÁgil.',
+          problem:
+            'Estruturar automações web sustentáveis e atender aos critérios de qualidade de código.',
+          architecture: [
+            'Cenários de negócio',
+            'Componentes reutilizáveis',
+            'Comandos e seletores',
+            'Execução e evidências',
+          ],
+          decisions:
+            'No CRDC, refatorei componentes e comandos reutilizáveis e usei seletores data-testid. Na ContaÁgil, construí o framework Robot/Selenium e uma biblioteca Python para Windows.',
+          tradeoffs:
+            'Refatoração orientada à reutilização e ao desacoplamento para atender aos Sonar Quality Gates, com limite de até 5% de duplicação de código.',
+          quality:
+            'Análise no Sonar e aprovação consistente nos Quality Gates após a reformulação da arquitetura Cypress.',
+          result:
+            'Emissão de duplicatas automatizada em cerca de 30 segundos, diante de 3–4 minutos manuais. Na ContaÁgil, criação de leads de ≈5 minutos para menos de 1 minuto.',
+          technologies: [
+            'Cypress',
+            'JavaScript',
+            'Sonar',
+            'Robot Framework',
+            'Python',
+          ],
+        },
+      ],
+    },
+    nexus: {
+      title: 'QAI Nexus',
+      status: 'Em desenvolvimento',
+      description:
+        'Agentic Quality Engineering Platform. Um projeto autoral para conectar análise, automação e investigação em um ecossistema de qualidade baseado em agentes.',
+      note: 'Conheça a arquitetura e as capacidades previstas para a plataforma.',
+      groups: [
+        {
+          id: 'orchestration',
+          title: 'Orquestração',
+          tools: ['OpenAI Codex', 'MCP'],
+          description:
+            'Planejado: organizar contexto, skills e acesso controlado às ferramentas.',
+        },
+        {
+          id: 'knowledge',
+          title: 'Requisitos & conhecimento',
+          tools: ['Jira', 'Confluence', 'PostgreSQL'],
+          description:
+            'Planejado: analisar requisitos e riscos, registrar defeitos e produzir documentação rastreável.',
+        },
+        {
+          id: 'execution',
+          title: 'Execução de qualidade',
+          tools: ['Playwright', 'Robot Framework', 'Python', 'k6'],
+          description:
+            'Planejado: gerar cenários e apoiar automação funcional, de APIs e de performance.',
+        },
+        {
+          id: 'observability',
+          title: 'Observabilidade',
+          tools: ['Grafana', 'Prometheus', 'Loki', 'OpenTelemetry'],
+          description:
+            'Planejado: correlacionar logs, métricas e dados para investigar causas.',
+        },
+        {
+          id: 'governance',
+          title: 'Governança & entrega',
+          tools: ['Docker', 'GitHub Actions', 'Aprovação humana'],
+          description:
+            'Planejado: avaliar agentes, controlar permissões e exigir revisão humana em ações relevantes.',
+        },
+      ],
+      capabilities: [
+        'Análise de requisitos e riscos',
+        'Geração de cenários e automação',
+        'Investigação de causa raiz',
+        'Correlação de logs, métricas e dados',
+        'Registro de defeitos e documentação',
+        'Avaliação de agentes e aprovação humana',
+      ],
+      resources: [
+        {
+          title: 'Demonstrações & skills',
+          description:
+            'Vídeos e demonstrações serão adicionados quando houver execuções disponíveis.',
+        },
+        {
+          title: 'Código & documentação',
+          description:
+            'Repositório e documentação técnica serão vinculados após disponibilização pública.',
+        },
+        {
+          title: 'Evidências & métricas',
+          description:
+            'Relatórios de testes e métricas reais serão publicados após validação.',
+        },
+      ],
+    },
+    learning: {
+      title: 'Aprendizado que amplia a prática.',
+      intro:
+        'Formação contínua em Cybersecurity, Cloud Security, DevSecOps, AI Engineering e segurança de APIs, conectada à evolução das soluções de engenharia.',
+      items: [
+        {
+          title: 'Google Cloud Cybersecurity Certificate',
+          provider: 'Google Cloud / Google Skills · 2026',
+          status: 'Em andamento',
+        },
+        {
+          title: 'SC-900 — Security, Compliance, and Identity Fundamentals',
+          provider: 'Microsoft',
+          status: 'Em preparação',
+        },
+        {
+          title: 'Security for Developers',
+          provider: 'Snyk Learn · 2026',
+          status: 'Curso concluído',
+        },
+        {
+          title: 'OWASP API Security Top 10',
+          provider: 'Udemy · 2026',
+          status: 'Curso concluído',
+        },
+        {
+          title: 'Build an AI Agent and Configure an MCP Server on Cloud Run',
+          provider: 'Google Skills · 2026',
+          status: 'Laboratório concluído',
+        },
+        {
+          title: 'Build a Smart Cloud Application with Vibe Coding and MCP',
+          provider: 'Google Skills · 2026',
+          status: 'Laboratório concluído',
+        },
+        {
+          title: 'Agent Builder',
+          provider: 'Google Skills · 2026',
+          status: 'Badge obtido',
+        },
+        {
+          title: 'Segurança, Conformidade e Identidade',
+          provider: 'Microsoft Learn · 2026',
+          status: '6 badges de módulos',
+        },
+      ],
+      education:
+        'Análise e Desenvolvimento de Sistemas — Universidade Cruzeiro do Sul, concluída em agosto de 2024.',
+      educationLabel: 'FORMAÇÃO SUPERIOR',
+      educationTitle: 'Análise e Desenvolvimento de Sistemas',
+      educationInstitution: 'Universidade Cruzeiro do Sul',
+      educationStatus: 'Graduação concluída · Agosto de 2024',
+      developmentTitle: 'Cursos, certificações e laboratórios',
+      languagesTitle: 'Idiomas',
+      languages: 'Inglês B2 · Espanhol avançado',
+    },
+    contact: {
+      title: 'Vamos conversar sobre engenharia?',
+      text: 'Agentes de IA, integrações inteligentes e qualidade de sistemas. Vamos conversar sobre os desafios de engenharia do seu negócio.',
+      linkedin: 'Conversar no LinkedIn',
+    },
+    ui: {
+      skip: 'Pular para o conteúdo',
+      menu: 'Abrir navegação',
+      language: 'Idioma',
+      readCase: 'Explorar estudo de caso',
+      closeCase: 'Fechar estudo de caso',
+      diagram: 'Arquitetura conceitual interativa',
+      selectLayer: 'Selecione uma camada para explorar',
+      resumeLabel: 'Currículo público em PDF',
+      footer: 'Inteligência aplicada. Engenharia com propósito.',
+      backTop: 'Voltar ao início',
+      professional: 'Aplicação profissional',
+      planning: 'Planejado',
+      sourceNote:
+        'Engenharia de IA aplicada, automação e qualidade de sistemas.',
+    },
+    resume: {
+      summary: [
+        'Ajudo times de engenharia a resolver problemas complexos por meio de agentes de IA, integração de sistemas e automação inteligente, reduzindo retrabalho e aumentando a eficiência dos processos de desenvolvimento de software.',
+        'AI Engineer e Senior QA Engineer com experiência na construção de soluções agênticas utilizando MCP, Context Engineering, Prompt Engineering e skills especializadas, aplicando princípios de governança e segurança.',
+        'Minha trajetória em arquitetura de automação, sistemas críticos, testes de APIs, performance e observabilidade permite desenvolver soluções de inteligência artificial conectadas às necessidades reais do negócio, com foco em confiabilidade, escalabilidade e qualidade.',
+      ],
+    },
+  },
+  en: {
+    lang: 'en',
+    locale: 'en_US',
+    meta: {
+      title: 'Priscila Holtermann — AI Engineer & Senior QA Engineer',
+      description:
+        'AI engineering for real challenges: agents, MCP, Context Engineering and intelligent automation, backed by Quality Engineering and critical systems experience.',
+    },
+    nav: [
+      {
+        id: 'about',
+        label: 'About',
+      },
+      {
+        id: 'cases',
+        label: 'Projects',
+      },
+      {
+        id: 'nexus',
+        label: 'QAI Nexus',
+      },
+      {
+        id: 'journey',
+        label: 'Journey',
+      },
+      {
+        id: 'contact',
+        label: 'Contact',
+      },
+    ],
+    hero: {
+      eyebrow: 'AI ENGINEERING × QUALITY ENGINEERING',
+      title: 'AI engineering',
+      accent: 'that transforms complexity into reliable solutions.',
+      description:
+        'I develop AI agents, automation architectures, and intelligent integrations to solve real engineering and business problems.',
+      explore: 'Explore projects',
+      resume: 'Download résumé',
+      tagline: 'Architecture, innovation and reliability.',
+      statement:
+        'AI engineering that transforms complexity into reliable solutions.',
+      systemLabel: 'ENGINEERING SYSTEM',
+      visualTagline: 'PURPOSE-DRIVEN TECHNOLOGY. REAL IMPACT.',
+    },
+    about: {
+      title: 'From complexity to innovation.',
+      paragraphs: [
+        'I help engineering teams solve complex problems through AI agents, intelligent automation and systems integration, turning fragmented processes into reliable, scalable solutions focused on results.',
+        'I develop agentic architectures with MCP, Context Engineering, Prompt Engineering and specialised skills, connecting tools, data and business rules to automate workflows, reduce rework and support technical decisions.',
+        'My background in Quality Engineering and critical systems grounds my AI engineering approach in quality, observability, security and governance.',
+        'I build solutions that bring artificial intelligence into the software development lifecycle, keeping people in control of critical decisions and continuously improving engineering processes.',
+      ],
+      principles: [
+        'Context that guides intelligence',
+        'Integrations that connect solutions',
+        'Governance in strategic decisions',
+      ],
+      portraitAlt: 'Professional portrait of Priscila Holtermann',
+    },
+    impact: {
+      title: 'Engineering that drives impact.',
+      intro:
+        'Technical capabilities applied to complex challenges, critical systems, and business outcomes.',
+      items: [
+        {
+          value: 'MCP',
+          label: 'Enterprise AI Agent Architecture',
+          detail:
+            'Development of an agentic solution that integrates tools, centralizes knowledge, and automates engineering workflows with security and governance.',
+          kind: 'AI Engineering & Agentic AI',
+        },
+        {
+          value: 'Human-in-the-loop',
+          label: 'Agentic Systems Governance',
+          detail:
+            'Agent architectures with controlled permissions, least-privilege access, context engineering, and human approval for critical operations.',
+          kind: 'AI Governance & Security',
+        },
+        {
+          value: '≈30 features',
+          label: 'Modernization in 12 business days',
+          detail:
+            'Migration of legacy Ruby/Cucumber automation to Playwright and TypeScript, restoring regression scenarios and establishing a modular, reusable foundation.',
+          kind: 'Software Modernization',
+        },
+        {
+          value: '≈30K',
+          label: 'Freight operations processed in 60 minutes',
+          detail:
+            'Performance engineering with k6 and bottleneck investigation through metrics, logs, and data correlation, supporting optimization of high-volume systems.',
+          kind: 'Performance & Observability',
+        },
+        {
+          value: '188 scenarios',
+          label: 'Quality Engineering for Critical Banking Systems',
+          detail:
+            'Risk-based quality strategy addressing regulatory requirements and financial integrations within a platform handling approximately 45,000 files per day.',
+          kind: 'Critical Systems Engineering',
+        },
+        {
+          value: 'From Scratch',
+          label: 'Scalable Automation Architectures',
+          detail:
+            'Building automation frameworks with Playwright, Cypress, and Robot Framework, applying modular design, reusable components, and software engineering principles.',
+          kind: 'Automation Architecture & SDET',
+        },
+      ],
+    },
+    expertise: {
+      title: 'AI engineering, grounded in quality.',
+      intro:
+        'Agentic architecture, context and governance connected to automation, performance and system reliability.',
+      groups: [
+        {
+          title: 'AI & Agentic Engineering',
+          level: 'Applied agentic solutions',
+          items: [
+            'AI Agents · Agentic AI · Generative AI',
+            'Model Context Protocol (MCP)',
+            'Kiro · Codex',
+            'Agent Architecture · Skills Engineering',
+            'Tool Integration',
+          ],
+        },
+        {
+          title: 'Context & Prompt Engineering',
+          level: 'Applied context and instructions',
+          items: [
+            'Context Engineering · Prompt Engineering',
+            'Structured Instructions · Context Management',
+            'Tool Orchestration',
+          ],
+        },
+        {
+          title: 'AI Governance',
+          level: 'Applied governance',
+          items: [
+            'Human-in-the-loop · Least Privilege',
+            'Permission Management · Human Approval',
+            'Controlled Agent Execution',
+          ],
+        },
+        {
+          title: 'Quality Engineering',
+          level: 'System quality and strategy',
+          items: [
+            'SDET · Test Strategy · Risk-Based Testing',
+            'BDD / Gherkin · Shift-Left',
+            'API Testing · Integration Testing',
+            'End-to-End · Regression Testing',
+            'Requirements · acceptance criteria',
+          ],
+        },
+        {
+          title: 'Automation Engineering',
+          level: 'Automation architecture',
+          items: [
+            'Playwright · TypeScript',
+            'Cypress · JavaScript',
+            'Robot Framework · Selenium · Python',
+            'POM · fixtures · multiple environments',
+            'Custom libraries · reuse',
+          ],
+        },
+        {
+          title: 'Performance & Observability',
+          level: 'Analysis, investigation and data',
+          items: [
+            'k6 · Locust · Load Testing',
+            'SQL · PostgreSQL · MySQL · DB2',
+            'Grafana · Splunk · AWS CloudWatch / ECS',
+            'Logs · APIs · transactional states',
+          ],
+        },
+        {
+          title: 'Security & DevSecOps',
+          level: 'Version control and continuing education',
+          items: [
+            'Git · collaborative version control',
+            'CI/CD · pipeline monitoring',
+            'OWASP · API Security · DevSecOps',
+            'Least Privilege · dependency security',
+          ],
+        },
+      ],
+    },
+    journey: {
+      title: 'A journey built through practice.',
+      items: [
+        {
+          company: 'TQI',
+          role: 'Engenheiro de Software III (Software Engineer III)',
+          period: 'Jul 2025 — Aug 2026',
+          context:
+            'AI Engineering and Quality Engineering across banking, financial, logistics and insurance projects, developing solutions for complex integration, automation, performance and critical-system quality challenges.',
+          problem:
+            'Tool integration, automation modernisation and critical-system investigation.',
+          solution:
+            'Agentic architectures with Kiro and MCP; Playwright and Cypress frameworks; k6 performance testing and risk-based quality strategy.',
+          result:
+            'Corporate AI solution published and QA professionals trained; approximately 30 features modernised in 12 working days; approximately 30k freight records processed in 60 minutes; 188 scenarios planned for Helix SISBAJUD.',
+          technologies: [
+            'AI Agents',
+            'Kiro',
+            'MCP',
+            'Context Engineering',
+            'Prompt Engineering',
+            'Playwright',
+            'Cypress',
+            'TypeScript',
+            'k6',
+            'SQL',
+            'AWS CloudWatch',
+          ],
+          projects:
+            'Contribution to strategic projects for Roadcard, CRDC, and C6 Bank, including Pamcary systems through its partnership with Roadcard, alongside the development of an enterprise AI solution to streamline engineering workflows.',
+          groups: [
+            {
+              title: 'AI & Agentic Engineering',
+              items: [
+                'Developed a corporate solution based on AI agents, Kiro and MCP, integrating tools, APIs, documentation and databases.',
+                'Designed specialised skills, context engineering and governance mechanisms to automate engineering processes.',
+                'Published the solution to corporate Git and trained QA professionals, promoting standardisation, centralisation and reduced rework.',
+              ],
+            },
+            {
+              title: 'Quality & Automation Engineering',
+              items: [
+                'Designed and developed automation frameworks with Cypress, Playwright and TypeScript.',
+                'Modernised approximately 30 features from a legacy Ruby/Cucumber framework to Playwright in 12 working days.',
+                'Developed risk-based quality strategy for critical financial and banking systems, including 188 scenarios planned for Helix SISBAJUD.',
+              ],
+            },
+            {
+              title: 'Performance & Observability',
+              items: [
+                'Designed k6 performance tests covering the processing of approximately 30k freight records in 60 minutes.',
+                'Investigated bottlenecks and system failures by correlating APIs, SQL, microservices, logs and observability metrics.',
+                'Collaborated with development, infrastructure and product teams to resolve technical problems and improve solution quality.',
+              ],
+            },
+          ],
+        },
+        {
+          company: 'ContaÁgil',
+          role: 'Test Intern → Test Assistant → Junior QA Analyst',
+          period: 'Apr 2021 — Jun 2025',
+          context:
+            'Accounting, financial and administrative products. Sole person responsible for product quality.',
+          problem:
+            'Recurring manual checks and business rules requiring functional, API and data validation.',
+          solution:
+            'Robot Framework/Selenium framework from scratch, a Python library for Windows applications and files, and involvement in refinement and acceptance criteria.',
+          result:
+            'Reusable automation and lead creation reduced from approximately 5 manual minutes to under 1 automated minute for that specific flow.',
+          technologies: [
+            'Robot Framework',
+            'Selenium',
+            'Python',
+            'Postman',
+            'Swagger',
+            'SQL',
+          ],
+          progression:
+            'Career progression: Test Intern (2021), Test Assistant (2022–2023) and Junior QA Analyst (2023–2025).',
+          groups: [],
+          projects: '',
+        },
+      ],
+    },
+    cases: {
+      title: 'Engineering decisions, in context.',
+      intro:
+        'Solutions, technical decisions and results in AI and quality engineering. Conceptual diagrams connect each problem to its engineering approach.',
+      labels: {
+        context: 'Context',
+        problem: 'Problem',
+        architecture: 'Conceptual flow',
+        decisions: 'Engineering decisions',
+        tradeoffs: 'Engineering strategy',
+        quality: 'Quality strategy',
+        result: 'Result',
+      },
+      items: [
+        {
+          id: 'corporate-ai',
+          title: 'Corporate AI agents & MCP integration',
+          tag: 'AI ENGINEERING',
+          summary:
+            'Agentic architecture connecting tools, context and governance.',
+          context:
+            'Integration of artificial intelligence into corporate software engineering processes at TQI.',
+          problem:
+            'Fragmented tools, repetitive activities and decentralised technical knowledge.',
+          architecture: [
+            'Context and skills',
+            'Kiro agent',
+            'MCP and tools',
+            'Human review',
+          ],
+          decisions:
+            'Agentic architecture with MCP, specialised skills, Context Engineering and corporate tool integration: Jira, Confluence, Postman and databases.',
+          tradeoffs:
+            'Structured context and instructions connecting tools, data and business rules within engineering workflows.',
+          quality:
+            'Granular permission controls, least privilege and Human-in-the-loop for critical operations, with human approval for updates.',
+          result:
+            'Solution published to corporate Git, QA professionals trained, tools centralised, processes standardised and rework reduced.',
+          technologies: [
+            'AI Agents',
+            'Kiro',
+            'MCP',
+            'Context Engineering',
+            'Prompt Engineering',
+            'Skills',
+            'Jira',
+            'Confluence',
+            'Postman',
+          ],
+        },
+        {
+          id: 'legacy-migration',
+          title: 'Legacy Ruby to Playwright migration',
+          tag: 'AUTOMATION MODERNIZATION',
+          summary:
+            'Recovering scope through an architecture designed to evolve.',
+          context:
+            'Modernisation of a Ruby/Cucumber/SitePrism suite for the Roadcard project at TQI.',
+          problem:
+            'Recover legacy features and establish the target automation foundation.',
+          architecture: [
+            'Legacy features',
+            'Analysis and migration',
+            'POM and fixtures',
+            'Playwright tests',
+          ],
+          decisions:
+            'I adopted Playwright/TypeScript, POM, fixtures and multi-environment configuration, separating pages, data and tests. AI and Playwright MCP supported analysis and development.',
+          tradeoffs:
+            'Separation of pages, data and tests, with multi-environment configuration to support suite maintenance and evolution.',
+          quality:
+            'Separation of responsibilities and reuse to organise the evolution of the suite and its environments.',
+          result:
+            'Approximately 30 features recovered in 12 working days and the modernised architecture delivered.',
+          technologies: [
+            'Playwright',
+            'TypeScript',
+            'POM',
+            'Fixtures',
+            'Playwright MCP',
+          ],
+        },
+        {
+          id: 'performance',
+          title: 'High-volume performance testing',
+          tag: 'PERFORMANCE ENGINEERING',
+          summary:
+            'Load, investigation and repeat runs after team adjustments.',
+          context: 'Freight flows in the Roadcard project at TQI.',
+          problem:
+            'Assess behaviour under load and investigate freezes, infrastructure failures and bottlenecks.',
+          architecture: [
+            'k6 load',
+            'Freight flows',
+            'Logs and data',
+            'Analysis and repeat run',
+          ],
+          decisions:
+            'I designed load tests with k6, correlating metrics, logs, microservices and transactional data to identify bottlenecks and guide infrastructure and development adjustments.',
+          tradeoffs:
+            'Joint investigation with development and infrastructure teams, followed by repeat runs after adjustments to assess freight-flow behaviour.',
+          quality:
+            'Successive executions after team adjustments, analysing behaviour and failures.',
+          result:
+            'Validated the processing of approximately 30k freight records in 60 minutes following cycles of investigation, optimisation and performance testing.',
+          technologies: ['k6', 'Logs', 'SQL', 'Microservices'],
+        },
+        {
+          id: 'critical-banking',
+          title: 'Critical banking systems quality engineering',
+          tag: 'RISK-BASED TESTING',
+          summary: 'Early planning for processing and traceability.',
+          context:
+            'C6 Bank’s Helix SISBAJUD, as a TQI project; operational reference of approximately 45k files per day.',
+          problem:
+            'Define a strategy addressing operational risk and regulatory deadlines before implementation.',
+          architecture: [
+            'Requirements and risks',
+            'P0–P2 priorities',
+            'Scenarios and criteria',
+            'Evidence plan',
+          ],
+          decisions:
+            'I designed a risk-based quality strategy for a critical banking system, addressing asynchronous processing, idempotency, concurrency, retry mechanisms, traceability and regulatory requirements.',
+          tradeoffs:
+            'Prioritisation based on operational risk and regulatory deadlines, with early participation in product, business and engineering discussions.',
+          quality:
+            'Scenario inventory with P0, P1 and P2 priorities, covering batch processing, auditability and SLAs.',
+          result:
+            'Defined the quality strategy and developed 188 test scenarios prioritised by criticality, covering banking integrations in a platform with an operational volume of approximately 45k files per day.',
+          technologies: [
+            'Test Strategy',
+            'Risk-Based Testing',
+            'SISBAJUD',
+            'Requirements',
+          ],
+        },
+        {
+          id: 'framework-architecture',
+          title: 'Automation framework architecture',
+          tag: 'QUALITY BY DESIGN',
+          summary: 'Reuse, code quality and automation built from scratch.',
+          context:
+            'Cypress/JavaScript framework for the CRDC project at TQI. Earlier Robot Framework and Python experience at ContaÁgil.',
+          problem:
+            'Build maintainable web automation and meet code-quality criteria.',
+          architecture: [
+            'Business scenarios',
+            'Reusable components',
+            'Commands and selectors',
+            'Execution and evidence',
+          ],
+          decisions:
+            'At CRDC, I refactored reusable components and commands and used data-testid selectors. At ContaÁgil, I built a Robot/Selenium framework and a Python library for Windows.',
+          tradeoffs:
+            'Refactoring focused on reuse and separation of responsibilities to meet Sonar Quality Gates, with a maximum code-duplication threshold of 5%.',
+          quality:
+            'Sonar analysis and consistent Quality Gate approval after redesigning the Cypress architecture.',
+          result:
+            'Automated receivables issuance took around 30 seconds, compared with 3–4 manual minutes. At ContaÁgil, lead creation went from ≈5 minutes to under 1 minute.',
+          technologies: [
+            'Cypress',
+            'JavaScript',
+            'Sonar',
+            'Robot Framework',
+            'Python',
+          ],
+        },
+      ],
+    },
+    nexus: {
+      title: 'QAI Nexus',
+      status: 'In development',
+      description:
+        'Agentic Quality Engineering Platform. A personal project to connect analysis, automation and investigation in an agent-based quality ecosystem.',
+      note: 'Explore the platform’s planned architecture and capabilities.',
+      groups: [
+        {
+          id: 'orchestration',
+          title: 'Orchestration',
+          tools: ['OpenAI Codex', 'MCP'],
+          description:
+            'Planned: organise context, skills and controlled access to tools.',
+        },
+        {
+          id: 'knowledge',
+          title: 'Requirements & knowledge',
+          tools: ['Jira', 'Confluence', 'PostgreSQL'],
+          description:
+            'Planned: analyse requirements and risks, register defects and produce traceable documentation.',
+        },
+        {
+          id: 'execution',
+          title: 'Quality execution',
+          tools: ['Playwright', 'Robot Framework', 'Python', 'k6'],
+          description:
+            'Planned: generate scenarios and support functional, API and performance automation.',
+        },
+        {
+          id: 'observability',
+          title: 'Observability',
+          tools: ['Grafana', 'Prometheus', 'Loki', 'OpenTelemetry'],
+          description:
+            'Planned: correlate logs, metrics and data to investigate root causes.',
+        },
+        {
+          id: 'governance',
+          title: 'Governance & delivery',
+          tools: ['Docker', 'GitHub Actions', 'Human approval'],
+          description:
+            'Planned: evaluate agents, control permissions and require human review for consequential actions.',
+        },
+      ],
+      capabilities: [
+        'Requirements and risk analysis',
+        'Scenario generation and automation',
+        'Root-cause investigation',
+        'Log, metric and data correlation',
+        'Defect reporting and documentation',
+        'Agent evaluation and human approval',
+      ],
+      resources: [
+        {
+          title: 'Demos & skills',
+          description:
+            'Videos and skill demonstrations will be added when executions are available.',
+        },
+        {
+          title: 'Code & documentation',
+          description:
+            'Repository and technical documentation will be linked when publicly available.',
+        },
+        {
+          title: 'Evidence & metrics',
+          description:
+            'Test reports and real metrics will be published after validation.',
+        },
+      ],
+    },
+    learning: {
+      title: 'Learning that extends the practice.',
+      intro:
+        'Continuing education in Cybersecurity, Cloud Security, DevSecOps, AI Engineering and API security, supporting the evolution of engineering solutions.',
+      items: [
+        {
+          title: 'Google Cloud Cybersecurity Certificate',
+          provider: 'Google Cloud / Google Skills · 2026',
+          status: 'In progress',
+        },
+        {
+          title: 'SC-900 — Security, Compliance, and Identity Fundamentals',
+          provider: 'Microsoft',
+          status: 'In preparation',
+        },
+        {
+          title: 'Security for Developers',
+          provider: 'Snyk Learn · 2026',
+          status: 'Course completed',
+        },
+        {
+          title: 'OWASP API Security Top 10',
+          provider: 'Udemy · 2026',
+          status: 'Course completed',
+        },
+        {
+          title: 'Build an AI Agent and Configure an MCP Server on Cloud Run',
+          provider: 'Google Skills · 2026',
+          status: 'Lab completed',
+        },
+        {
+          title: 'Build a Smart Cloud Application with Vibe Coding and MCP',
+          provider: 'Google Skills · 2026',
+          status: 'Lab completed',
+        },
+        {
+          title: 'Agent Builder',
+          provider: 'Google Skills · 2026',
+          status: 'Badge earned',
+        },
+        {
+          title: 'Security, Compliance and Identity',
+          provider: 'Microsoft Learn · 2026',
+          status: '6 module badges',
+        },
+      ],
+      education:
+        'Systems Analysis and Development — Universidade Cruzeiro do Sul, completed August 2024.',
+      educationLabel: 'HIGHER EDUCATION',
+      educationTitle: 'Systems Analysis and Development',
+      educationInstitution: 'Universidade Cruzeiro do Sul',
+      educationStatus: 'Undergraduate degree completed · August 2024',
+      developmentTitle: 'Courses, Certifications & Hands-on Labs',
+      languagesTitle: 'Languages',
+      languages: 'English B2 · Advanced Spanish',
+    },
+    contact: {
+      title: 'Let’s talk engineering.',
+      text: 'AI agents, intelligent integrations and system quality. Let’s discuss your business’s engineering challenges.',
+      linkedin: 'Connect on LinkedIn',
+    },
+    ui: {
+      skip: 'Skip to content',
+      menu: 'Open navigation',
+      language: 'Language',
+      readCase: 'Explore case study',
+      closeCase: 'Close case study',
+      diagram: 'Interactive conceptual architecture',
+      selectLayer: 'Select a layer to explore',
+      resumeLabel: 'Public résumé in PDF',
+      footer: 'Applied intelligence. Purposeful engineering.',
+      backTop: 'Back to top',
+      professional: 'Professional application',
+      planning: 'Planned',
+      sourceNote: 'Applied AI engineering, automation and system quality.',
+    },
+    resume: {
+      summary: [
+        'I help engineering teams solve complex problems through AI agents, systems integration and intelligent automation, reducing rework and improving the efficiency of software development processes.',
+        'AI Engineer and Senior QA Engineer experienced in building agentic solutions with MCP, Context Engineering, Prompt Engineering and specialised skills, applying governance and security principles.',
+        'My background in automation architecture, critical systems, API testing, performance and observability enables me to develop AI solutions grounded in real business needs, with a focus on reliability, scalability and quality.',
+      ],
+    },
+  },
+};
+
+export type Locale = keyof typeof content;
+export type PortfolioContent = (typeof content)[Locale];

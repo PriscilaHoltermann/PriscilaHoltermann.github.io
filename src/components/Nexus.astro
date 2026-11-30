@@ -1,0 +1,89 @@
+---
+import { content } from '../data/content';
+const { lang } = Astro.props as { lang: 'pt' | 'en' };
+const t = content[lang];
+const label = (a: string, b: string) => (lang === 'pt' ? a : b);
+---
+
+<section class="wrap section" id="nexus" aria-labelledby="nexus-title">
+  <div class="nexus-heading">
+    <div>
+      <p class="eyebrow">
+        {label(
+          'PROJETO EM DESTAQUE / AGENTIC QUALITY ENGINEERING',
+          'FEATURED PROJECT / AGENTIC QUALITY ENGINEERING',
+        )}
+      </p>
+      <h2 id="nexus-title">
+        QAI <span>Nexus</span>
+        <span class="title-dot">.</span>
+      </h2>
+    </div>
+    <span class="status">{t.nexus.status}</span>
+  </div>
+  <p class="nexus-description">{t.nexus.description}</p>
+  <div class="nexus-layout">
+    <div class="nexus-architecture">
+      <div class="architecture-label">
+        {label('ARQUITETURA PLANEJADA', 'PLANNED ARCHITECTURE')}
+      </div>
+      <div class="nexus-core">
+        <span class="core-symbol">✳</span>
+        <div>
+          <strong>QAI Nexus</strong>
+          <span>Codex + MCP</span>
+        </div>
+      </div>
+      <svg viewBox="0 0 600 50" class="nexus-wires" aria-hidden="true">
+        <path
+          d="M300 0V50M300 20H60V50M300 20H540V50M180 20V50M420 20V50"
+          fill="none"
+          stroke="currentColor"
+        />
+      </svg>
+      <div class="node-grid">
+        {t.nexus.groups.map((g, i) => (
+          <button
+            data-node={g.id}
+            data-title={g.title}
+            data-description={g.description}
+            data-tools={g.tools.join(' · ')}
+            aria-pressed={i === 0}
+            aria-controls="node-detail"
+          >
+            <span aria-hidden="true">{['◇', '⌘', '⌁', '◎'][i % 4]}</span>
+            {g.title}
+          </button>
+        ))}
+      </div>
+      <div id="node-detail" data-node-detail aria-live="polite">
+        <strong>{t.nexus.groups[0].title}</strong>
+        <p>{t.nexus.groups[0].description}</p>
+        <span>{t.nexus.groups[0].tools.join(' · ')}</span>
+      </div>
+      <p class="diagram-help">
+        {label(
+          'Selecione uma camada para explorar as integrações.',
+          'Select a layer to explore the integrations.',
+        )}
+      </p>
+    </div>
+    <div class="nexus-plan">
+      <h3>{label('Da intenção à evidência.', 'From intent to evidence.')}</h3>
+      <ul>
+        {t.nexus.capabilities.map((c) => (
+          <li>{c}</li>
+        ))}
+      </ul>
+      <p class="nexus-note">{t.nexus.note}</p>
+    </div>
+  </div>
+  <div class="future-resources">
+    {t.nexus.resources.map((r) => (
+      <div>
+        <h3>{r.title}</h3>
+        <p>{r.description}</p>
+      </div>
+    ))}
+  </div>
+</section>
