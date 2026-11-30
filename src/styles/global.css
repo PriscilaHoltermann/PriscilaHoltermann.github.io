@@ -273,7 +273,10 @@ p {
   border-radius: 18px;
   background: radial-gradient(ellipse at 50% 45%, #142c3a 0%, #0e1b2a 65%);
   overflow: hidden;
-  transform: rotate(-2deg);
+  transform: none;
+  box-shadow:
+    0 24px 52px rgb(2 10 19 / 30%),
+    inset 0 1px 0 rgb(173 229 225 / 4%);
 }
 .visual-top,
 .visual-bottom {

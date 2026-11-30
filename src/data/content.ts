@@ -144,6 +144,7 @@ export const content = {
           title: 'AI Governance',
           level: 'Governança aplicada',
           items: [
+            'Agent Guardrails · Tool-use Constraints',
             'Human-in-the-loop · Least Privilege',
             'Permission Management · Human Approval',
             'Controlled Agent Execution',
@@ -312,7 +313,7 @@ export const content = {
           tradeoffs:
             'Organização de contexto e instruções estruturadas para conectar ferramentas, dados e regras de negócio em fluxos de engenharia.',
           quality:
-            'Controle granular de permissões, princípio do menor privilégio e Human-in-the-loop para operações críticas, com aprovação humana nas atualizações.',
+            'Guardrails de execução para limitar ações dos agentes, controlar o acesso às ferramentas e exigir aprovação humana em operações críticas, aplicando menor privilégio, permissões granulares e Human-in-the-loop.',
           result:
             'Solução publicada no Git corporativo, capacitação de profissionais de QA, centralização de ferramentas, padronização de processos e redução de retrabalho.',
           technologies: [
@@ -487,9 +488,15 @@ export const content = {
         {
           id: 'governance',
           title: 'Governança & entrega',
-          tools: ['Docker', 'GitHub Actions', 'Aprovação humana'],
+          tools: [
+            'Agent Guardrails',
+            'Tool-use Policies',
+            'Tool-use Constraints',
+            'Human Approval',
+            'Least Privilege',
+          ],
           description:
-            'Planejado: avaliar agentes, controlar permissões e exigir revisão humana em ações relevantes.',
+            'Planejado: definir guardrails para execução controlada, restringir o uso de ferramentas, aplicar menor privilégio e exigir aprovação humana em ações relevantes.',
         },
       ],
       capabilities: [
@@ -740,6 +747,7 @@ export const content = {
           title: 'AI Governance',
           level: 'Applied governance',
           items: [
+            'Agent Guardrails · Tool-use Constraints',
             'Human-in-the-loop · Least Privilege',
             'Permission Management · Human Approval',
             'Controlled Agent Execution',
@@ -908,7 +916,7 @@ export const content = {
           tradeoffs:
             'Structured context and instructions connecting tools, data and business rules within engineering workflows.',
           quality:
-            'Granular permission controls, least privilege and Human-in-the-loop for critical operations, with human approval for updates.',
+            'Execution guardrails limited agent actions, controlled tool access and required human approval for critical operations through least privilege, granular permissions and Human-in-the-loop.',
           result:
             'Solution published to corporate Git, QA professionals trained, tools centralised, processes standardised and rework reduced.',
           technologies: [
@@ -1081,9 +1089,15 @@ export const content = {
         {
           id: 'governance',
           title: 'Governance & delivery',
-          tools: ['Docker', 'GitHub Actions', 'Human approval'],
+          tools: [
+            'Agent Guardrails',
+            'Tool-use Policies',
+            'Tool-use Constraints',
+            'Human Approval',
+            'Least Privilege',
+          ],
           description:
-            'Planned: evaluate agents, control permissions and require human review for consequential actions.',
+            'Planned: define guardrails for controlled execution, constrain tool use, apply least privilege and require human approval for consequential actions.',
         },
       ],
       capabilities: [
