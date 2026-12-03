@@ -61,7 +61,7 @@ Artefatos estáticos de produção são gerados em `dist/`. A URL de origem e o 
 
 A missão exige Playwright em Chromium, Firefox e WebKit, desktop/tablet/mobile, verificação de links e downloads, acessibilidade, erros de console, regressão visual e Lighthouse. Metas Lighthouse: 95 ou mais em Performance, Accessibility, Best Practices e SEO. A existência de testes não comprova sua aprovação: consultar os relatórios e o progresso da execução.
 
-Publicação gratuita via GitHub Pages, condicionada à aprovação explícita do preview pela proprietária. Não enviar fontes privadas ao GitHub. O pipeline usa permissões mínimas e libera apenas o build estático revisado. Repositório: `PriscilaHoltermann/PriscilaHoltermann.github.io`; produção: `https://priscilaholtermann.github.io/`.
+Publicação gratuita via GitHub Pages, condicionada à aprovação explícita do preview pela proprietária. Não enviar fontes privadas ao GitHub. O pipeline usa permissões mínimas e libera apenas o build estático revisado. Repositório: `PriscilaHoltermann/PriscilaHoltermann.github.io`; produção: `https://qainexus.com.br`.
 
 `.github/workflows/quality.yml` executa checks, auditoria de dependências/segredos, build, testes e Lighthouse. `.github/workflows/deploy.yml` exige acionamento manual com `publication_approved=true`, executa o workflow de qualidade e só então publica. O GitHub Pages usa **GitHub Actions** como origem; a ação `configure-pages` fornece origem e caminho base reais ao build. O pipeline já foi validado em execução remota, mas cada nova publicação continua condicionada à aprovação explícita e ao resultado dos quality gates.
 
