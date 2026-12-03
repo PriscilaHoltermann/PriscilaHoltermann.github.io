@@ -25,13 +25,21 @@ const label = (a: string, b: string) => (lang === 'pt' ? a : b);
   <div class="nexus-layout">
     <div class="nexus-architecture">
       <div class="architecture-label">
-        {label('ARQUITETURA PLANEJADA', 'PLANNED ARCHITECTURE')}
+        {label(
+          'ARQUITETURA AGENTIC EM EVOLUÇÃO',
+          'EVOLVING AGENTIC ARCHITECTURE',
+        )}
       </div>
       <div class="nexus-core">
         <span class="core-symbol">✳</span>
         <div>
           <strong>QAI Nexus</strong>
-          <span>Codex + MCP</span>
+          <span>
+            {label(
+              'Orchestrator + especialistas',
+              'Orchestrator + specialists',
+            )}
+          </span>
         </div>
       </div>
       <svg viewBox="0 0 600 50" class="nexus-wires" aria-hidden="true">
