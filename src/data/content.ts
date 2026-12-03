@@ -452,76 +452,77 @@ export const content = {
     },
     nexus: {
       title: 'QAI Nexus',
-      status: 'Em desenvolvimento',
+      status:
+        'Em desenvolvimento · UI slice validado · API & persistência em evolução',
       description:
-        'Agentic Quality Engineering Platform. Um projeto autoral para conectar análise, automação e investigação em um ecossistema de qualidade baseado em agentes.',
-      note: 'Conheça a arquitetura e as capacidades previstas para a plataforma.',
+        'Agentic Quality Engineering Platform. Um projeto autoral com arquitetura multi-agent hierárquica, execução real de UI e governança para transformar requisitos em evidências verificáveis.',
+      note: 'Arquitetura agentic e UI slice validados; API, persistência e quality gates seguem em evolução.',
       groups: [
         {
           id: 'orchestration',
           title: 'Orquestração',
-          tools: ['OpenAI Codex', 'MCP'],
+          tools: ['Orchestrator', 'Agentes especialistas', 'Contratos tipados'],
           description:
-            'Planejado: organizar contexto, skills e acesso controlado às ferramentas.',
+            'Arquitetura multi-agent hierárquica validada, com contexto mínimo e especialistas de responsabilidades limitadas.',
         },
         {
           id: 'knowledge',
           title: 'Requisitos & conhecimento',
-          tools: ['Jira', 'Confluence', 'PostgreSQL'],
+          tools: ['Jira', 'Confluence', 'BDD'],
           description:
-            'Planejado: analisar requisitos e riscos, registrar defeitos e produzir documentação rastreável.',
+            'Integração real com Jira e Confluence para orientar decisões agentic baseadas em requisitos, com BDD como padrão funcional.',
         },
         {
           id: 'execution',
           title: 'Execução de qualidade',
-          tools: ['Playwright', 'Robot Framework', 'Python', 'k6'],
+          tools: ['Playwright', 'FastAPI', 'SQLite', 'OpenAPI', 'Postman MCP'],
           description:
-            'Planejado: gerar cenários e apoiar automação funcional, de APIs e de performance.',
+            'UI slice executado com Playwright e backend de teste com FastAPI, SQLite, OpenAPI automático e execução local validada via Postman MCP.',
         },
         {
           id: 'observability',
           title: 'Observabilidade',
-          tools: ['Grafana', 'Prometheus', 'Loki', 'OpenTelemetry'],
+          tools: ['Validação', 'Screenshot', 'Relatório', 'Telemetria'],
           description:
-            'Planejado: correlacionar logs, métricas e dados para investigar causas.',
+            'Cada execução validada produz evidências selecionadas para análise: resultado de validação, screenshot, relatório e telemetria.',
         },
         {
           id: 'governance',
           title: 'Governança & entrega',
           tools: [
-            'Agent Guardrails',
-            'Tool-use Policies',
-            'Tool-use Constraints',
+            'Policy Guard',
             'Human Approval',
             'Least Privilege',
+            'CI',
+            'Quality Gates',
           ],
           description:
-            'Planejado: definir guardrails para execução controlada, restringir o uso de ferramentas, aplicar menor privilégio e exigir aprovação humana em ações relevantes.',
+            'Policy Guard, aprovação humana e menor privilégio controlam ações e acesso; CI e quality gates seguem em evolução.',
         },
       ],
       capabilities: [
-        'Análise de requisitos e riscos',
-        'Geração de cenários e automação',
-        'Investigação de causa raiz',
-        'Correlação de logs, métricas e dados',
-        'Registro de defeitos e documentação',
-        'Avaliação de agentes e aprovação humana',
+        'Decisão agentic baseada em requisitos',
+        'Orchestrator e especialistas com escopo limitado',
+        'Execução real de UI com Playwright',
+        'Evidências: validação, screenshot, relatório e telemetria',
+        'API de teste e persistência local',
+        'Governança com aprovação humana e menor privilégio',
       ],
       resources: [
         {
-          title: 'Demonstrações & skills',
+          title: 'Demonstrações & evidências',
           description:
-            'Vídeos e demonstrações serão adicionados quando houver execuções disponíveis.',
+            'Demonstrações e evidências selecionadas apresentarão os fluxos validados sem expor detalhes internos.',
         },
         {
           title: 'Código & documentação',
           description:
-            'Repositório e documentação técnica serão vinculados após disponibilização pública.',
+            'Arquitetura, demonstrações e evidências selecionadas serão publicadas de forma curada. O código-fonte permanece privado.',
         },
         {
-          title: 'Evidências & métricas',
+          title: 'Evolução da plataforma',
           description:
-            'Relatórios de testes e métricas reais serão publicados após validação.',
+            'API, persistência, CI e quality gates evoluem sobre a base agentic e o UI slice já validados.',
         },
       ],
     },
@@ -1053,76 +1054,77 @@ export const content = {
     },
     nexus: {
       title: 'QAI Nexus',
-      status: 'In development',
+      status:
+        'In development · UI slice validated · API & persistence evolving',
       description:
-        'Agentic Quality Engineering Platform. A personal project to connect analysis, automation and investigation in an agent-based quality ecosystem.',
-      note: 'Explore the platform’s planned architecture and capabilities.',
+        'Agentic Quality Engineering Platform. A personal project with a hierarchical multi-agent architecture, real UI execution and governance that turns requirements into verifiable evidence.',
+      note: 'Agentic architecture and UI slice validated; API, persistence and quality gates remain in progress.',
       groups: [
         {
           id: 'orchestration',
           title: 'Orchestration',
-          tools: ['OpenAI Codex', 'MCP'],
+          tools: ['Orchestrator', 'Specialist agents', 'Typed contracts'],
           description:
-            'Planned: organise context, skills and controlled access to tools.',
+            'Validated hierarchical multi-agent architecture with minimal context and specialists operating within bounded responsibilities.',
         },
         {
           id: 'knowledge',
           title: 'Requirements & knowledge',
-          tools: ['Jira', 'Confluence', 'PostgreSQL'],
+          tools: ['Jira', 'Confluence', 'BDD'],
           description:
-            'Planned: analyse requirements and risks, register defects and produce traceable documentation.',
+            'Real Jira and Confluence integration supports agentic decisions grounded in requirements, with BDD as the functional standard.',
         },
         {
           id: 'execution',
           title: 'Quality execution',
-          tools: ['Playwright', 'Robot Framework', 'Python', 'k6'],
+          tools: ['Playwright', 'FastAPI', 'SQLite', 'OpenAPI', 'Postman MCP'],
           description:
-            'Planned: generate scenarios and support functional, API and performance automation.',
+            'UI slice executed with Playwright, supported by a FastAPI and SQLite test backend, automatic OpenAPI and validated local execution through Postman MCP.',
         },
         {
           id: 'observability',
           title: 'Observability',
-          tools: ['Grafana', 'Prometheus', 'Loki', 'OpenTelemetry'],
+          tools: ['Validation', 'Screenshot', 'Report', 'Telemetry'],
           description:
-            'Planned: correlate logs, metrics and data to investigate root causes.',
+            'Each validated run produces selected evidence for analysis: validation outcome, screenshot, report and telemetry.',
         },
         {
           id: 'governance',
           title: 'Governance & delivery',
           tools: [
-            'Agent Guardrails',
-            'Tool-use Policies',
-            'Tool-use Constraints',
+            'Policy Guard',
             'Human Approval',
             'Least Privilege',
+            'CI',
+            'Quality Gates',
           ],
           description:
-            'Planned: define guardrails for controlled execution, constrain tool use, apply least privilege and require human approval for consequential actions.',
+            'Policy Guard, human approval and least privilege control actions and access; CI and quality gates remain in progress.',
         },
       ],
       capabilities: [
-        'Requirements and risk analysis',
-        'Scenario generation and automation',
-        'Root-cause investigation',
-        'Log, metric and data correlation',
-        'Defect reporting and documentation',
-        'Agent evaluation and human approval',
+        'Requirements-driven agentic decisions',
+        'Orchestrator and bounded specialist agents',
+        'Real UI execution with Playwright',
+        'Evidence: validation, screenshot, report and telemetry',
+        'Test API and local persistence',
+        'Governance with human approval and least privilege',
       ],
       resources: [
         {
-          title: 'Demos & skills',
+          title: 'Demos & evidence',
           description:
-            'Videos and skill demonstrations will be added when executions are available.',
+            'Selected demos and evidence will present validated flows without exposing internal implementation details.',
         },
         {
           title: 'Code & documentation',
           description:
-            'Repository and technical documentation will be linked when publicly available.',
+            'Architecture, demos and selected evidence will be published through a curated approach. The source code remains private.',
         },
         {
-          title: 'Evidence & metrics',
+          title: 'Platform evolution',
           description:
-            'Test reports and real metrics will be published after validation.',
+            'API, persistence, CI and quality gates are evolving on top of the validated agentic foundation and UI slice.',
         },
       ],
     },

@@ -604,7 +604,10 @@ p {
   color: var(--accent);
 }
 .status {
-  white-space: nowrap;
+  max-width: 560px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.45;
   font-size: 13px;
   color: #cbbcf6;
   padding: 8px 15px;

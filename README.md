@@ -41,12 +41,18 @@ npm audit --audit-level=high
 
 Os PDFs usam `content[lang].resume.summary`, as competências, a trajetória e a formação compartilhadas com a landing page. QAI Nexus é exclusivo das páginas. O gerador não utiliza documentos privados. A validação textual roda com `python scripts/validate-pdfs.py` em um ambiente com `pypdf`; gera texto extraído e `artifacts/pdf/validation.json`, conferindo páginas, ordem de leitura, headline, competências e links.
 
+### QAI Nexus no portfólio
+
+O QAI Nexus permanece em desenvolvimento. A seção pública apresenta, em alto nível, a arquitetura multi-agent hierárquica, o UI slice validado, integrações de requisitos, evidências de execução e controles de governança já demonstrados. API, persistência, CI e quality gates continuam em evolução.
+
+O repositório técnico e o código-fonte do QAI Nexus são privados. A landing page pode receber arquitetura, demonstrações e evidências selecionadas de forma curada, sem IDs de workspaces, credenciais, endpoints privados, policies completas, ADRs ou detalhes internos reproduzíveis.
+
 Artefatos estáticos de produção são gerados em `dist/`. A URL de origem e o caminho base de implantação devem corresponder ao endereço real do GitHub Pages antes de gerar canonical, hreflang e sitemap para publicação. Não usar um domínio fictício como URL de produção.
 
 ## Manutenção
 
 1. Atualizar os dois idiomas em `src/data/content.ts`, preservando a política factual e de privacidade do projeto.
-2. Preservar cargos oficiais, datas e limites das métricas. Adicionar funcionalidades do QAI Nexus como entregues apenas após verificar evidências.
+2. Preservar cargos oficiais, datas e limites das métricas. No QAI Nexus, distinguir capacidades validadas das frentes ainda em evolução e manter o código-fonte privado.
 3. Atualizar o currículo público sanitizado quando houver mudanças relevantes; nunca substituir pelo currículo mestre original.
 4. Executar as verificações pertinentes do projeto e revisar o preview em telas grandes e pequenas. Inspecionar teclado, foco, contraste e movimento reduzido.
 5. Registrar resultados reais e pendências nos controles locais, que não fazem parte do repositório público. Aprovar alterações de exposição pública antes de publicar quando a autorização existente não as cobrir.
@@ -55,11 +61,10 @@ Artefatos estáticos de produção são gerados em `dist/`. A URL de origem e o 
 
 A missão exige Playwright em Chromium, Firefox e WebKit, desktop/tablet/mobile, verificação de links e downloads, acessibilidade, erros de console, regressão visual e Lighthouse. Metas Lighthouse: 95 ou mais em Performance, Accessibility, Best Practices e SEO. A existência de testes não comprova sua aprovação: consultar os relatórios e o progresso da execução.
 
-Publicação gratuita via GitHub Pages, condicionada à aprovação explícita do preview pela proprietária. Não enviar fontes privadas ao GitHub. O pipeline deve usar permissões mínimas e liberar apenas o build estático revisado. Endereços de repositório e produção serão registrados após sua criação e validação; não há URL confirmada neste registro inicial.
+Publicação gratuita via GitHub Pages, condicionada à aprovação explícita do preview pela proprietária. Não enviar fontes privadas ao GitHub. O pipeline usa permissões mínimas e libera apenas o build estático revisado. Repositório: `PriscilaHoltermann/PriscilaHoltermann.github.io`; produção: `https://qainexus.com.br`.
 
-`.github/workflows/quality.yml` executa checks, auditoria de dependências/segredos, build, testes e Lighthouse. `.github/workflows/deploy.yml` exige acionamento manual com `publication_approved=true`, executa o workflow de qualidade e só então publica. Configure GitHub Pages com origem **GitHub Actions**. A ação `configure-pages` fornece origem e caminho base reais ao build. Recomenda-se proteção do ambiente `github-pages` pela proprietária. A primeira execução remota ainda precisa ser observada: configurar o YAML não equivale a pipeline executado.
+`.github/workflows/quality.yml` executa checks, auditoria de dependências/segredos, build, testes e Lighthouse. `.github/workflows/deploy.yml` exige acionamento manual com `publication_approved=true`, executa o workflow de qualidade e só então publica. O GitHub Pages usa **GitHub Actions** como origem; a ação `configure-pages` fornece origem e caminho base reais ao build. O pipeline já foi validado em execução remota, mas cada nova publicação continua condicionada à aprovação explícita e ao resultado dos quality gates.
 
 No build local, canonical/hreflang/sitemap usam localhost. Em implantação, `SITE_URL` e `BASE_PATH` vêm do Pages. Para um domínio personalizado, configure os valores reais e o DNS antes de construir. Não publique uma cópia do build local com canonical de localhost.
 
 Relatórios extensos e screenshots ficam em `artifacts/`, ignorado pelo Git. Os 18 snapshots revisados ficam em `tests/portfolio.spec.ts-snapshots/` e são versionados. Fontes privadas nunca devem entrar em nenhum desses diretórios.
-

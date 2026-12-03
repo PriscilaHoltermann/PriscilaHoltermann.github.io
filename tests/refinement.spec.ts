@@ -42,12 +42,42 @@ for (const language of ['pt', 'en'] as const) {
         expect(await section.textContent()).not.toMatch(defensiveCopy);
       }
       await expect(page.locator('#nexus .status')).toHaveText(
-        language === 'pt' ? 'Em desenvolvimento' : 'In development',
+        language === 'pt'
+          ? 'Em desenvolvimento · UI slice validado · API & persistência em evolução'
+          : 'In development · UI slice validated · API & persistence evolving',
       );
       await expect(page.locator('#nexus .nexus-note')).toHaveText(
         language === 'pt'
-          ? 'Conheça a arquitetura e as capacidades previstas para a plataforma.'
-          : /architecture.*(?:planned|envisioned|proposed).*capabilities|(?:planned|envisioned|proposed).*architecture.*capabilities/i,
+          ? 'Arquitetura agentic e UI slice validados; API, persistência e quality gates seguem em evolução.'
+          : 'Agentic architecture and UI slice validated; API, persistence and quality gates remain in progress.',
+      );
+      const nexus = page.locator('#nexus');
+      const layerContent = await nexus
+        .locator('.node-grid button')
+        .evaluateAll((buttons) =>
+          buttons
+            .flatMap((button) => [
+              button.getAttribute('data-description'),
+              button.getAttribute('data-tools'),
+            ])
+            .join(' '),
+        );
+      expect(layerContent).toContain('Playwright');
+      expect(layerContent).toContain('Jira');
+      expect(layerContent).toContain('Confluence');
+      expect(layerContent).toContain('Policy Guard');
+      expect(layerContent).toContain('Human Approval');
+      expect(layerContent).toContain('Least Privilege');
+      expect(layerContent).toContain('FastAPI');
+      expect(layerContent).toContain('SQLite');
+      expect(layerContent).toContain('Postman MCP');
+      await expect(nexus).toContainText(
+        language === 'pt'
+          ? 'O código-fonte permanece privado.'
+          : 'The source code remains private.',
+      );
+      await expect(nexus).not.toContainText(
+        /Prometheus|Loki|OpenTelemetry|PostgreSQL/,
       );
     });
 
