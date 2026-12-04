@@ -453,10 +453,10 @@ export const content = {
     nexus: {
       title: 'QAI Nexus',
       status:
-        'Em desenvolvimento · UI slice validado · API & persistência em evolução',
+        'Em desenvolvimento · Phases 0–3 concluídas · API, UI e dados validados',
       description:
-        'Agentic Quality Engineering Platform. Um projeto autoral com arquitetura multi-agent hierárquica, execução real de UI e governança para transformar requisitos em evidências verificáveis.',
-      note: 'Arquitetura agentic e UI slice validados; API, persistência e quality gates seguem em evolução.',
+        'Agentic Quality Engineering Platform. Um projeto autoral de engenharia de IA aplicada à qualidade, com arquitetura multi-agent e execução real de um cenário sintético em API, interface e persistência local.',
+      note: 'Checks automatizados e telemetria estruturada local já existem; CI/CD, ampliação dos quality gates e observabilidade são próximas etapas.',
       groups: [
         {
           id: 'orchestration',
@@ -477,7 +477,7 @@ export const content = {
           title: 'Execução de qualidade',
           tools: ['Playwright', 'FastAPI', 'SQLite', 'OpenAPI', 'Postman MCP'],
           description:
-            'UI slice executado com Playwright e backend de teste com FastAPI, SQLite, OpenAPI automático e execução local validada via Postman MCP.',
+            'Cenário sintético validado com Postman MCP, Playwright MCP e verificação independente da persistência local em SQLite.',
         },
         {
           id: 'observability',
@@ -497,32 +497,29 @@ export const content = {
             'Quality Gates',
           ],
           description:
-            'Policy Guard, aprovação humana e menor privilégio controlam ações e acesso; CI e quality gates seguem em evolução.',
+            'Policy Guard, aprovação humana e menor privilégio controlam ações e acesso; a ampliação de CI/CD e quality gates é uma próxima etapa.',
         },
       ],
       capabilities: [
-        'Decisão agentic baseada em requisitos',
-        'Orchestrator e especialistas com escopo limitado',
-        'Execução real de UI com Playwright',
-        'Evidências: validação, screenshot, relatório e telemetria',
-        'API de teste e persistência local',
-        'Governança com aprovação humana e menor privilégio',
+        'Fluxo validado: operação autorizada pela API, seguida de verificações independentes na interface e no SQLite, com evidências correlacionadas.',
+        'O que já funciona: agentes especializados de escopo limitado, Postman MCP e Playwright MCP, asserções, screenshot, relatório e telemetria local.',
+        'Governança: Policy Guard, ferramentas e alvos restritos, aprovação humana específica para mutações permitidas e proveniência distinta para evidências reais e simuladas.',
       ],
       resources: [
         {
           title: 'Demonstrações & evidências',
           description:
-            'Demonstrações e evidências selecionadas apresentarão os fluxos validados sem expor detalhes internos.',
+            'A demonstração reúne gravação real e trechos sanitizados das evidências da mesma execução.',
         },
         {
           title: 'Código & documentação',
           description:
-            'Arquitetura, demonstrações e evidências selecionadas serão publicadas de forma curada. O código-fonte permanece privado.',
+            'O código-fonte e a documentação técnica do projeto permanecem privados.',
         },
         {
           title: 'Evolução da plataforma',
           description:
-            'API, persistência, CI e quality gates evoluem sobre a base agentic e o UI slice já validados.',
+            'Phase 4: CI/CD e ampliação dos quality gates. Phase 5: observabilidade.',
         },
       ],
     },
@@ -1055,10 +1052,10 @@ export const content = {
     nexus: {
       title: 'QAI Nexus',
       status:
-        'In development · UI slice validated · API & persistence evolving',
+        'In development · Phases 0–3 complete · API, UI and data validated',
       description:
-        'Agentic Quality Engineering Platform. A personal project with a hierarchical multi-agent architecture, real UI execution and governance that turns requirements into verifiable evidence.',
-      note: 'Agentic architecture and UI slice validated; API, persistence and quality gates remain in progress.',
+        'Agentic Quality Engineering Platform. A personal project applying AI engineering to quality, with a multi-agent architecture and real execution of a synthetic scenario across API, interface and local persistence.',
+      note: 'Automated checks and structured local telemetry already exist; CI/CD, expanded quality gates and observability are next steps.',
       groups: [
         {
           id: 'orchestration',
@@ -1079,7 +1076,7 @@ export const content = {
           title: 'Quality execution',
           tools: ['Playwright', 'FastAPI', 'SQLite', 'OpenAPI', 'Postman MCP'],
           description:
-            'UI slice executed with Playwright, supported by a FastAPI and SQLite test backend, automatic OpenAPI and validated local execution through Postman MCP.',
+            'Synthetic scenario validated with Postman MCP, Playwright MCP and an independent SQLite persistence check.',
         },
         {
           id: 'observability',
@@ -1099,32 +1096,29 @@ export const content = {
             'Quality Gates',
           ],
           description:
-            'Policy Guard, human approval and least privilege control actions and access; CI and quality gates remain in progress.',
+            'Policy Guard, human approval and least privilege control actions and access; expanded CI/CD and quality gates are a next step.',
         },
       ],
       capabilities: [
-        'Requirements-driven agentic decisions',
-        'Orchestrator and bounded specialist agents',
-        'Real UI execution with Playwright',
-        'Evidence: validation, screenshot, report and telemetry',
-        'Test API and local persistence',
-        'Governance with human approval and least privilege',
+        'Validated flow: an authorized API operation followed by independent UI and SQLite checks, with correlated evidence.',
+        'What works: bounded specialist agents, Postman MCP and Playwright MCP, assertions, screenshots, reports and local telemetry.',
+        'Governance: Policy Guard, restricted tools and targets, specific human approval for permitted mutations, and separate provenance for real and simulated evidence.',
       ],
       resources: [
         {
           title: 'Demos & evidence',
           description:
-            'Selected demos and evidence will present validated flows without exposing internal implementation details.',
+            'The demo combines real footage with sanitized evidence excerpts from the same run.',
         },
         {
           title: 'Code & documentation',
           description:
-            'Architecture, demos and selected evidence will be published through a curated approach. The source code remains private.',
+            'The source code and technical documentation remain private.',
         },
         {
           title: 'Platform evolution',
           description:
-            'API, persistence, CI and quality gates are evolving on top of the validated agentic foundation and UI slice.',
+            'Phase 4: CI/CD and expanded quality gates. Phase 5: observability.',
         },
       ],
     },

@@ -733,19 +733,22 @@ p {
   font-size: 15px;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 24px;
+  grid-template-columns: 1fr;
+  gap: 12px;
 }
 .nexus-plan li {
   margin: 0;
-  padding-left: 16px;
+  padding: 16px 16px 16px 28px;
+  border: 1px solid #315266;
+  border-radius: 10px;
+  background: #14263a;
   position: relative;
 }
 .nexus-plan li::before {
   content: '';
   position: absolute;
-  left: 0;
-  top: 0.65em;
+  left: 14px;
+  top: 1.55em;
   width: 5px;
   height: 5px;
   border-radius: 50%;
@@ -760,6 +763,34 @@ p {
   font-size: 14px;
   margin-top: 32px;
 }
+.nexus-media {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+.nexus-media figure {
+  margin: 0;
+}
+.nexus-media video,
+.nexus-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.nexus-media figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted, #aabec9);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+@media (max-width: 700px) {
+  .nexus-media {
+    grid-template-columns: 1fr;
+  }
+}
+
 .future-resources {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

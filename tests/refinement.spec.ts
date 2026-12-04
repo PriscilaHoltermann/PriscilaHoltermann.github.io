@@ -43,13 +43,13 @@ for (const language of ['pt', 'en'] as const) {
       }
       await expect(page.locator('#nexus .status')).toHaveText(
         language === 'pt'
-          ? 'Em desenvolvimento · UI slice validado · API & persistência em evolução'
-          : 'In development · UI slice validated · API & persistence evolving',
+          ? 'Em desenvolvimento · Phases 0–3 concluídas · API, UI e dados validados'
+          : 'In development · Phases 0–3 complete · API, UI and data validated',
       );
       await expect(page.locator('#nexus .nexus-note')).toHaveText(
         language === 'pt'
-          ? 'Arquitetura agentic e UI slice validados; API, persistência e quality gates seguem em evolução.'
-          : 'Agentic architecture and UI slice validated; API, persistence and quality gates remain in progress.',
+          ? 'Checks automatizados e telemetria estruturada local já existem; CI/CD, ampliação dos quality gates e observabilidade são próximas etapas.'
+          : 'Automated checks and structured local telemetry already exist; CI/CD, expanded quality gates and observability are next steps.',
       );
       const nexus = page.locator('#nexus');
       const layerContent = await nexus
@@ -73,8 +73,8 @@ for (const language of ['pt', 'en'] as const) {
       expect(layerContent).toContain('Postman MCP');
       await expect(nexus).toContainText(
         language === 'pt'
-          ? 'O código-fonte permanece privado.'
-          : 'The source code remains private.',
+          ? 'O código-fonte e a documentação técnica do projeto permanecem privados.'
+          : 'The source code and technical documentation remain private.',
       );
       await expect(nexus).not.toContainText(
         /Prometheus|Loki|OpenTelemetry|PostgreSQL/,
@@ -184,6 +184,7 @@ for (const language of ['pt', 'en'] as const) {
 
     test('Nexus capability layout and working anchor destinations', async ({
       page,
+      request,
     }) => {
       await page.goto(`/${language}/`);
       for (const id of ['about', 'cases', 'nexus', 'contact']) {
@@ -218,7 +219,27 @@ for (const language of ['pt', 'en'] as const) {
           };
         }),
       );
-      expect(items.length).toBeGreaterThan(3);
+      expect(items.length).toBe(3);
+      await expect(page.locator('#nexus video')).toHaveAttribute(
+        'controls',
+        '',
+      );
+      await expect(page.locator('#nexus video source')).toHaveAttribute(
+        'src',
+        /nexus-deactivation-demo\.mp4$/,
+      );
+      await expect(page.locator('#nexus .nexus-media img')).toHaveAttribute(
+        'alt',
+        /.+/,
+      );
+      for (const selector of [
+        '#nexus video source',
+        '#nexus .nexus-media img',
+      ]) {
+        const src = await page.locator(selector).getAttribute('src');
+        expect(src).not.toBeNull();
+        expect((await request.get(src!)).ok()).toBe(true);
+      }
       for (const item of items) {
         expect(item.left).toBeGreaterThanOrEqual(box!.x - 1);
         expect(item.right).toBeLessThanOrEqual(box!.x + box!.width + 1);
