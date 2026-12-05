@@ -208,17 +208,19 @@ for (const language of ['pt', 'en'] as const) {
       const plan = page.locator('.nexus-plan');
       const box = await plan.boundingBox();
       expect(box).not.toBeNull();
-      const items = await plan.locator('li').evaluateAll((elements) =>
-        elements.map((element) => {
-          const box = element.getBoundingClientRect();
-          return {
-            left: box.left,
-            right: box.right,
-            top: box.top,
-            bottom: box.bottom,
-          };
-        }),
-      );
+      const items = await plan
+        .locator(':scope > ul > li')
+        .evaluateAll((elements) =>
+          elements.map((element) => {
+            const box = element.getBoundingClientRect();
+            return {
+              left: box.left,
+              right: box.right,
+              top: box.top,
+              bottom: box.bottom,
+            };
+          }),
+        );
       expect(items.length).toBe(3);
       await expect(page.locator('#nexus video')).toHaveAttribute(
         'controls',
@@ -232,6 +234,23 @@ for (const language of ['pt', 'en'] as const) {
         'alt',
         /.+/,
       );
+      await expect(page.locator('.hero a[href="#nexus-demo"]')).toBeVisible();
+      await expect(page.locator('.hero a[href="#cases"]')).toBeVisible();
+      await expect(page.locator('.hero a[href*="linkedin.com"]')).toBeVisible();
+      await expect(page.locator('#nexus a[href="#contact"]')).toBeVisible();
+      await expect(page.locator('footer a[href*="linkedin.com"]')).toHaveText(
+        /LinkedIn/,
+      );
+      await expect(page.locator('.nexus-plan ol > li')).toHaveCount(6);
+      await expect(
+        page.locator('#nexus .nexus-transcript summary'),
+      ).toBeVisible();
+      await page.locator('#nexus .nexus-transcript summary').click();
+      await expect(page.locator('#nexus .nexus-transcript p')).toBeVisible();
+      await expect(page.locator('#nexus .nexus-media img')).toHaveAttribute(
+        'src',
+        language === 'en' ? /flow-en\.png$/ : /flow\.png$/,
+      );
       for (const selector of [
         '#nexus video source',
         '#nexus .nexus-media img',
@@ -240,6 +259,12 @@ for (const language of ['pt', 'en'] as const) {
         expect(src).not.toBeNull();
         expect((await request.get(src!)).ok()).toBe(true);
       }
+      await page.locator('.hero a[href="#nexus-demo"]').click();
+      await expect(page).toHaveURL(/#nexus-demo$/);
+      await expect(page.locator('#nexus-demo')).toBeInViewport();
+      await page.locator('#nexus a[href="#contact"]').click();
+      await expect(page).toHaveURL(/#contact$/);
+      await expect(page.locator('#contact')).toBeInViewport();
       for (const item of items) {
         expect(item.left).toBeGreaterThanOrEqual(box!.x - 1);
         expect(item.right).toBeLessThanOrEqual(box!.x + box!.width + 1);

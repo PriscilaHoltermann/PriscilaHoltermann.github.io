@@ -44,6 +44,7 @@ export const content = {
       description:
         'Desenvolvo agentes de IA, arquiteturas de automação e integrações inteligentes para resolver problemas reais de engenharia e negócio.',
       explore: 'Explorar projetos',
+      demo: 'Ver demonstração QAI Nexus',
       resume: 'Baixar currículo',
       tagline: 'Arquitetura, inovação e confiabilidade.',
       statement:
@@ -455,7 +456,7 @@ export const content = {
       status:
         'Em desenvolvimento · Phases 0–3 concluídas · API, UI e dados validados',
       description:
-        'Agentic Quality Engineering Platform. Um projeto autoral de engenharia de IA aplicada à qualidade, com arquitetura multi-agent e execução real de um cenário sintético em API, interface e persistência local.',
+        'Validar uma mudança em API, interface e dados sem perder o controle das ações dos agentes. O QAI Nexus é um projeto autoral que arquitetei e desenvolvo, aplicando minha experiência em Quality Engineering e sistemas críticos à engenharia de IA.',
       note: 'Checks automatizados e telemetria estruturada local já existem; CI/CD, ampliação dos quality gates e observabilidade são próximas etapas.',
       groups: [
         {
@@ -501,15 +502,23 @@ export const content = {
         },
       ],
       capabilities: [
-        'Fluxo validado: operação autorizada pela API, seguida de verificações independentes na interface e no SQLite, com evidências correlacionadas.',
-        'O que já funciona: agentes especializados de escopo limitado, Postman MCP e Playwright MCP, asserções, screenshot, relatório e telemetria local.',
-        'Governança: Policy Guard, ferramentas e alvos restritos, aprovação humana específica para mutações permitidas e proveniência distinta para evidências reais e simuladas.',
+        'Uma execução sintética, com evidências correlacionadas:',
+        'Agentes especializados de escopo limitado, Postman MCP e Playwright MCP, asserções, screenshot, relatório e telemetria local.',
+        'Policy Guard, ferramentas e alvos restritos, aprovação humana para mutações permitidas e proveniência distinta para evidências reais e simuladas.',
+      ],
+      flowSteps: [
+        'Conferência manual: estado ativo',
+        'Aprovação humana',
+        'Resultado registrado do Postman MCP',
+        'Verificação na interface',
+        'Conferência manual: estado inativo',
+        'Resultado independente do Data Validation Agent',
       ],
       resources: [
         {
-          title: 'Demonstrações & evidências',
+          title: 'Proveniência',
           description:
-            'A demonstração reúne gravação real e trechos sanitizados das evidências da mesma execução.',
+            'As evidências selecionadas preservam a origem real e o contexto sintético da execução.',
         },
         {
           title: 'Código & documentação',
@@ -645,6 +654,7 @@ export const content = {
       description:
         'I develop AI agents, automation architectures, and intelligent integrations to solve real engineering and business problems.',
       explore: 'Explore projects',
+      demo: 'Watch QAI Nexus demo',
       resume: 'Download résumé',
       tagline: 'Architecture, innovation and reliability.',
       statement:
@@ -1054,7 +1064,7 @@ export const content = {
       status:
         'In development · Phases 0–3 complete · API, UI and data validated',
       description:
-        'Agentic Quality Engineering Platform. A personal project applying AI engineering to quality, with a multi-agent architecture and real execution of a synthetic scenario across API, interface and local persistence.',
+        'Validate a change across API, interface and data while keeping agent actions under control. QAI Nexus is a personal project I architected and continue to develop, drawing on my Quality Engineering and critical systems experience to apply AI engineering to quality.',
       note: 'Automated checks and structured local telemetry already exist; CI/CD, expanded quality gates and observability are next steps.',
       groups: [
         {
@@ -1100,15 +1110,23 @@ export const content = {
         },
       ],
       capabilities: [
-        'Validated flow: an authorized API operation followed by independent UI and SQLite checks, with correlated evidence.',
-        'What works: bounded specialist agents, Postman MCP and Playwright MCP, assertions, screenshots, reports and local telemetry.',
-        'Governance: Policy Guard, restricted tools and targets, specific human approval for permitted mutations, and separate provenance for real and simulated evidence.',
+        'One synthetic run, with correlated evidence:',
+        'Bounded specialist agents, Postman MCP and Playwright MCP, assertions, screenshots, reports and local telemetry.',
+        'Policy Guard, restricted tools and targets, human approval for permitted mutations, and separate provenance for real and simulated evidence.',
+      ],
+      flowSteps: [
+        'Manual check: active state',
+        'Human approval',
+        'Recorded Postman MCP result',
+        'UI verification',
+        'Manual check: inactive state',
+        'Independent Data Validation Agent result',
       ],
       resources: [
         {
-          title: 'Demos & evidence',
+          title: 'Provenance',
           description:
-            'The demo combines real footage with sanitized evidence excerpts from the same run.',
+            'Selected evidence preserves the real provenance and synthetic context of the run.',
         },
         {
           title: 'Code & documentation',

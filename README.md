@@ -47,6 +47,8 @@ O QAI Nexus permanece em desenvolvimento, com as Phases 0–3 concluídas. Um ce
 
 O repositório técnico e o código-fonte do QAI Nexus são privados. A landing page apresenta um vídeo curto e um resumo sanitizado dos artefatos da mesma execução, sem IDs de workspaces, credenciais, endpoints privados, policies completas, ADRs ou detalhes internos reproduzíveis. As consultas SQLite exibidas no vídeo são conferências manuais; o resultado do agente de dados vem dos artefatos registrados.
 
+A demonstração tem acesso direto no início da página, capa conceitual e transcrição acessível em PT e EN. A imagem de evidências é ampliável e localizada por idioma; o vídeo aprovado permanece inalterado.
+
 Artefatos estáticos de produção são gerados em `dist/`. A URL de origem e o caminho base de implantação devem corresponder ao endereço real do GitHub Pages antes de gerar canonical, hreflang e sitemap para publicação. Não usar um domínio fictício como URL de produção.
 
 ## Manutenção

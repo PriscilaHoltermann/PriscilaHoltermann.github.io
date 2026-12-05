@@ -262,6 +262,12 @@ p {
   color: #bccbd9;
 }
 .resume {
+  margin-top: 0;
+}
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
   margin-top: 22px;
 }
 .resume span {
@@ -736,7 +742,7 @@ p {
   grid-template-columns: 1fr;
   gap: 12px;
 }
-.nexus-plan li {
+.nexus-plan > ul > li {
   margin: 0;
   padding: 16px 16px 16px 28px;
   border: 1px solid #315266;
@@ -744,7 +750,7 @@ p {
   background: #14263a;
   position: relative;
 }
-.nexus-plan li::before {
+.nexus-plan > ul > li::before {
   content: '';
   position: absolute;
   left: 14px;
@@ -754,8 +760,46 @@ p {
   border-radius: 50%;
   background: var(--accent);
 }
-.nexus-plan li::marker {
+.nexus-plan > ul > li::marker {
   color: var(--accent);
+}
+.nexus-plan h4 {
+  margin: 0 0 6px;
+  color: #f0f6fa;
+  font-size: 16px;
+}
+.nexus-plan li p {
+  margin: 0;
+}
+.nexus-plan ol {
+  margin: 10px 0 0;
+  padding-left: 1.3em;
+  list-style: decimal;
+}
+.nexus-plan ol li {
+  margin: 3px 0;
+}
+#nexus-demo {
+  scroll-margin-top: 8rem;
+}
+.nexus-transcript {
+  margin-top: 0.75rem;
+}
+.nexus-transcript summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+.nexus-transcript p {
+  margin-top: 0.75rem;
+  line-height: 1.6;
+}
+.nexus-conversation {
+  margin: 2rem 0;
+}
+.nexus-conversation a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 .nexus-note {
   border-left: 2px solid var(--purple);
