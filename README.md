@@ -43,9 +43,11 @@ Os PDFs usam `content[lang].resume.summary`, as competências, a trajetória e a
 
 ### QAI Nexus no portfólio
 
-O QAI Nexus permanece em desenvolvimento. A seção pública apresenta, em alto nível, a arquitetura multi-agent hierárquica, o UI slice validado, integrações de requisitos, evidências de execução e controles de governança já demonstrados. API, persistência, CI e quality gates continuam em evolução.
+O QAI Nexus permanece em desenvolvimento, com as Phases 0–3 concluídas. Um cenário sintético validou API, interface e persistência local com evidências correlacionadas. Checks automatizados e telemetria estruturada local já existem; a Phase 4 ampliará CI/CD e quality gates, e a Phase 5 tratará de observabilidade.
 
-O repositório técnico e o código-fonte do QAI Nexus são privados. A landing page pode receber arquitetura, demonstrações e evidências selecionadas de forma curada, sem IDs de workspaces, credenciais, endpoints privados, policies completas, ADRs ou detalhes internos reproduzíveis.
+O repositório técnico e o código-fonte do QAI Nexus são privados. A landing page apresenta um vídeo curto e um resumo sanitizado dos artefatos da mesma execução, sem IDs de workspaces, credenciais, endpoints privados, policies completas, ADRs ou detalhes internos reproduzíveis. As consultas SQLite exibidas no vídeo são conferências manuais; o resultado do agente de dados vem dos artefatos registrados.
+
+A demonstração tem acesso direto no início da página, capa conceitual e transcrição acessível em PT e EN. A imagem de evidências é ampliável e localizada por idioma; o vídeo aprovado permanece inalterado.
 
 Artefatos estáticos de produção são gerados em `dist/`. A URL de origem e o caminho base de implantação devem corresponder ao endereço real do GitHub Pages antes de gerar canonical, hreflang e sitemap para publicação. Não usar um domínio fictício como URL de produção.
 

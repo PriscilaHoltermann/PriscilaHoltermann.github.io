@@ -174,6 +174,16 @@ for (const language of ['pt', 'en'] as const) {
         (document.activeElement as HTMLElement | null)?.blur();
         return document.body.offsetHeight;
       });
+      const evidenceImage = page.locator('#nexus .nexus-media img');
+      await evidenceImage.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() =>
+          evidenceImage.evaluate(
+            (image) => (image as HTMLImageElement).naturalWidth,
+          ),
+        )
+        .toBeGreaterThan(0);
+      await page.evaluate(() => window.scrollTo(0, 0));
       await expect(page).toHaveScreenshot(`portfolio-${language}.png`, {
         fullPage: true,
       });

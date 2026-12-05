@@ -3,6 +3,7 @@ import { content } from '../data/content';
 const { lang } = Astro.props as { lang: 'pt' | 'en' };
 const t = content[lang];
 const label = (a: string, b: string) => (lang === 'pt' ? a : b);
+const evidenceImage = `${import.meta.env.BASE_URL}images/nexus/nexus-deactivation-flow${lang === 'en' ? '-en' : ''}.png`;
 ---
 
 <section class="wrap section" id="nexus" aria-labelledby="nexus-title">
@@ -79,13 +80,100 @@ const label = (a: string, b: string) => (lang === 'pt' ? a : b);
     <div class="nexus-plan">
       <h3>{label('Da intenção à evidência.', 'From intent to evidence.')}</h3>
       <ul>
-        {t.nexus.capabilities.map((c) => (
-          <li>{c}</li>
+        {t.nexus.capabilities.map((c, i) => (
+          <li>
+            <h4>
+              {
+                [
+                  label('Fluxo validado', 'Validated flow'),
+                  label('O que já funciona', 'What works'),
+                  label('Governança', 'Governance'),
+                ][i]
+              }
+            </h4>
+            <p>{c}</p>
+            {i === 0 && (
+              <ol>
+                {t.nexus.flowSteps.map((step) => (
+                  <li>{step}</li>
+                ))}
+              </ol>
+            )}
+          </li>
         ))}
       </ul>
       <p class="nexus-note">{t.nexus.note}</p>
     </div>
   </div>
+  <div class="nexus-media">
+    <figure id="nexus-demo">
+      <video
+        controls
+        preload="none"
+        playsinline
+        poster={`${import.meta.env.BASE_URL}images/nexus/nexus-demo-cover.svg`}
+        aria-label={label(
+          'Demonstração da execução sintética QAI Nexus',
+          'QAI Nexus synthetic execution demo',
+        )}
+      >
+        <source
+          src={`${import.meta.env.BASE_URL}images/nexus/nexus-deactivation-demo.mp4`}
+          type="video/mp4"
+        />
+      </video>
+      <figcaption>
+        {label(
+          'Gravação da execução e evidências registradas. As consultas ao SQLite são manuais; o resultado do agente aparece separadamente. Use tela cheia para ampliar o vídeo.',
+          'Execution footage and recorded evidence. SQLite queries are manual checks; the agent result is shown separately. Use full screen to enlarge the video.',
+        )}
+      </figcaption>
+      <details class="nexus-transcript">
+        <summary>
+          {label('Ler transcrição do vídeo', 'Read video transcript')}
+        </summary>
+        <p>
+          {label(
+            'Filmagem: conferência manual do estado ativo, aprovação humana, verificação na interface e conferência manual do estado inativo. Evidências registradas: o resumo sanitizado do Postman MCP informa quatro requisições, oito asserções e resultado aprovado; o artefato independente do Data Validation Agent confirma o estado inativo no SQLite. A gravação não mostra a chamada JSON no Postman.',
+            'Footage: a manual check of the active state, human approval, UI verification and a manual check of the inactive state. Recorded evidence: the sanitized Postman MCP summary reports four requests, eight assertions and a passing result; the independent Data Validation Agent artifact confirms the inactive SQLite state. The recording does not show the Postman JSON call.',
+          )}
+        </p>
+      </details>
+    </figure>
+    <figure>
+      <a
+        href={evidenceImage}
+        aria-label={label(
+          'Ampliar evidências correlacionadas',
+          'Enlarge correlated evidence',
+        )}
+      >
+        <img
+          src={evidenceImage}
+          alt={label(
+            'Resumo sanitizado de evidências correlacionadas: API aprovada, interface inativa e SQLite inativo pelo agente de dados.',
+            'Sanitized correlated evidence: API passed, UI inactive and SQLite inactive as reported by the data agent.',
+          )}
+          loading="lazy"
+          width="1280"
+          height="720"
+        />
+      </a>
+      <figcaption>
+        {label(
+          'Trechos sanitizados da mesma execução. Selecione a imagem para ampliar.',
+          'Sanitized excerpts from the same run. Select the image to enlarge.',
+        )}
+      </figcaption>
+    </figure>
+  </div>
+  <p class="nexus-conversation">
+    {label(
+      'Quer conversar sobre agentes de IA e qualidade?',
+      'Interested in discussing AI agents and quality?',
+    )}{' '}
+    <a href="#contact">{label('Vamos conversar', 'Let’s talk')} →</a>
+  </p>
   <div class="future-resources">
     {t.nexus.resources.map((r) => (
       <div>
