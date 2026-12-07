@@ -23,11 +23,11 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "chrome-launcher": "^1.2.3",
-    "lighthouse": "^13.6.0",
-    "prettier": "^3.10.1",
+    "lighthouse": "^13.7.0",
+    "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
   }
 }
