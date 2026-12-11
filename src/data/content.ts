@@ -452,12 +452,20 @@ export const content = {
       ],
     },
     nexus: {
+      evidence: [
+        { title: 'Fluxo do cliente', provenance: 'Execução real · dados sintéticos', caption: 'Vídeo e evidências correlacionadas da desativação em API, interface e SQLite.' },
+        { title: 'Grafana', provenance: 'Ingestão real · eventos sintéticos', caption: 'Quatro eventos recebidos via OTLP e consultados no Grafana.' },
+        { title: 'RAG com fonte', provenance: 'Execução real · corpus sintético', caption: 'A tarefa começa Pendente; a referência validada é aurora-01.' },
+        { title: 'RAG sem evidência', provenance: 'Execução real · corpus sintético', caption: 'A pergunta sobre moeda retorna evidência insuficiente e referências vazias.' },
+        { title: 'Quality gates', provenance: 'CI · verificações automatizadas', caption: 'Quatro jobs verificam código, fixture Customer API e dependências npm e Python.' },
+        { title: 'Telemetria local', provenance: 'Demonstração simulada · sink real', caption: 'Eventos JSONL correlacionados podem ser consultados localmente.' },
+      ],
       title: 'QAI Nexus',
       status:
-        'Em desenvolvimento · Phases 0–3 concluídas · API, UI e dados validados',
+        'MVP concluído · API, UI e dados validados · RAG com citações',
       description:
-        'Validar uma mudança em API, interface e dados sem perder o controle das ações dos agentes. O QAI Nexus é um projeto autoral que arquitetei e desenvolvo, aplicando minha experiência em Quality Engineering e sistemas críticos à engenharia de IA.',
-      note: 'Checks automatizados e telemetria estruturada local já existem; CI/CD, ampliação dos quality gates e observabilidade são próximas etapas.',
+        'Validar uma mudança em API, interface e dados sem perder o controle das ações dos agentes. O QAI Nexus é minha plataforma autoral de agentes para qualidade: orquestração hierárquica com Policy Guard, aprovação humana, evidências correlacionadas e telemetria — construída sobre minha experiência em Quality Engineering e sistemas financeiros regulados: bancos, pagamentos e registros de recebíveis.',
+      note: 'Quatro jobs de CI e telemetria local estão disponíveis; a ingestão e consulta no Grafana foram validadas com eventos sintéticos.',
       groups: [
         {
           id: 'orchestration',
@@ -478,14 +486,14 @@ export const content = {
           title: 'Execução de qualidade',
           tools: ['Playwright', 'FastAPI', 'SQLite', 'OpenAPI', 'Postman MCP'],
           description:
-            'Cenário sintético validado com Postman MCP, Playwright MCP e verificação independente da persistência local em SQLite.',
+            'Execução real com dados sintéticos: fixture Customer API em FastAPI, contrato OpenAPI e critério BDD, Postman MCP, Playwright MCP e validação SQLite somente leitura.',
         },
         {
           id: 'observability',
           title: 'Observabilidade',
-          tools: ['Validação', 'Screenshot', 'Relatório', 'Telemetria'],
+          tools: ['JSONL', 'OTLP', 'Grafana', 'Telemetria'],
           description:
-            'Cada execução validada produz evidências selecionadas para análise: resultado de validação, screenshot, relatório e telemetria.',
+            'Telemetria estruturada em JSONL correlaciona decisões, políticas e chamadas de ferramenta por execução, com consulta local. Ingestão OTLP e consulta no Grafana validadas com eventos sintéticos.',
         },
         {
           id: 'governance',
@@ -494,42 +502,25 @@ export const content = {
             'Policy Guard',
             'Human Approval',
             'Least Privilege',
-            'CI',
+            'GitHub Actions',
             'Quality Gates',
           ],
           description:
-            'Policy Guard, aprovação humana e menor privilégio controlam ações e acesso; a ampliação de CI/CD e quality gates é uma próxima etapa.',
+            'Policy Guard, aprovação humana e menor privilégio controlam ações e acesso; quatro jobs de CI no GitHub Actions verificam código, fixture e dependências.',
         },
       ],
       capabilities: [
-        'Uma execução sintética, com evidências correlacionadas:',
+        'Uma execução real com dados sintéticos e evidências correlacionadas:',
         'Agentes especializados de escopo limitado, Postman MCP e Playwright MCP, asserções, screenshot, relatório e telemetria local.',
         'Policy Guard, ferramentas e alvos restritos, aprovação humana para mutações permitidas e proveniência distinta para evidências reais e simuladas.',
       ],
       flowSteps: [
-        'Conferência manual: estado ativo',
+        'Conferência humana no SQLite: estado ativo',
         'Aprovação humana',
         'Resultado registrado do Postman MCP',
         'Verificação na interface',
-        'Conferência manual: estado inativo',
+        'Conferência humana no SQLite: estado inativo',
         'Resultado independente do Data Validation Agent',
-      ],
-      resources: [
-        {
-          title: 'Proveniência',
-          description:
-            'As evidências selecionadas preservam a origem real e o contexto sintético da execução.',
-        },
-        {
-          title: 'Código & documentação',
-          description:
-            'O código-fonte e a documentação técnica do projeto permanecem privados.',
-        },
-        {
-          title: 'Evolução da plataforma',
-          description:
-            'Phase 4: CI/CD e ampliação dos quality gates. Phase 5: observabilidade.',
-        },
       ],
     },
     learning: {
@@ -1060,12 +1051,20 @@ export const content = {
       ],
     },
     nexus: {
+      evidence: [
+        { title: 'Customer flow', provenance: 'Real execution · synthetic data', caption: 'Video and correlated evidence of deactivation across API, UI and SQLite.' },
+        { title: 'Grafana', provenance: 'Real ingestion · synthetic events', caption: 'Four events received through OTLP and queried in Grafana.' },
+        { title: 'RAG with source', provenance: 'Real execution · synthetic corpus', caption: 'A task starts Pending; aurora-01 is the validated reference.' },
+        { title: 'RAG without evidence', provenance: 'Real execution · synthetic corpus', caption: 'The currency question returns insufficient evidence and empty references.' },
+        { title: 'Quality gates', provenance: 'CI · automated checks', caption: 'Four jobs check code, the Customer API fixture and npm and Python dependencies.' },
+        { title: 'Local telemetry', provenance: 'Simulated demo · real sink', caption: 'Correlated JSONL events can be queried locally.' },
+      ],
       title: 'QAI Nexus',
       status:
-        'In development · Phases 0–3 complete · API, UI and data validated',
+        'MVP complete · API, UI and data validated · RAG with citations',
       description:
-        'Validate a change across API, interface and data while keeping agent actions under control. QAI Nexus is a personal project I architected and continue to develop, drawing on my Quality Engineering and critical systems experience to apply AI engineering to quality.',
-      note: 'Automated checks and structured local telemetry already exist; CI/CD, expanded quality gates and observability are next steps.',
+        'Validate a change across API, interface and data while keeping agent actions under control. QAI Nexus is my own agent platform for quality: hierarchical orchestration with a Policy Guard, human approval, correlated evidence and telemetry — built on my experience in Quality Engineering and regulated financial systems: banking, payments and receivables registration.',
+      note: 'Four CI jobs and local telemetry are available; Grafana ingestion and querying were validated with synthetic events.',
       groups: [
         {
           id: 'orchestration',
@@ -1086,14 +1085,14 @@ export const content = {
           title: 'Quality execution',
           tools: ['Playwright', 'FastAPI', 'SQLite', 'OpenAPI', 'Postman MCP'],
           description:
-            'Synthetic scenario validated with Postman MCP, Playwright MCP and an independent SQLite persistence check.',
+            'Real execution with synthetic data: FastAPI Customer API fixture, OpenAPI contract and BDD criterion, Postman MCP, Playwright MCP and read-only SQLite validation.',
         },
         {
           id: 'observability',
           title: 'Observability',
-          tools: ['Validation', 'Screenshot', 'Report', 'Telemetry'],
+          tools: ['JSONL', 'OTLP', 'Grafana', 'Telemetry'],
           description:
-            'Each validated run produces selected evidence for analysis: validation outcome, screenshot, report and telemetry.',
+            'Structured JSONL telemetry correlates decisions, policies and tool calls per run, with local query. OTLP ingestion and Grafana queries were validated with synthetic events.',
         },
         {
           id: 'governance',
@@ -1102,42 +1101,25 @@ export const content = {
             'Policy Guard',
             'Human Approval',
             'Least Privilege',
-            'CI',
+            'GitHub Actions',
             'Quality Gates',
           ],
           description:
-            'Policy Guard, human approval and least privilege control actions and access; expanded CI/CD and quality gates are a next step.',
+            'Policy Guard, human approval and least privilege control actions and access; four GitHub Actions CI jobs check code, the fixture and dependencies.',
         },
       ],
       capabilities: [
-        'One synthetic run, with correlated evidence:',
+        'One real execution with synthetic data and correlated evidence:',
         'Bounded specialist agents, Postman MCP and Playwright MCP, assertions, screenshots, reports and local telemetry.',
         'Policy Guard, restricted tools and targets, human approval for permitted mutations, and separate provenance for real and simulated evidence.',
       ],
       flowSteps: [
-        'Manual check: active state',
+        'Human SQLite check: active state',
         'Human approval',
         'Recorded Postman MCP result',
         'UI verification',
-        'Manual check: inactive state',
+        'Human SQLite check: inactive state',
         'Independent Data Validation Agent result',
-      ],
-      resources: [
-        {
-          title: 'Provenance',
-          description:
-            'Selected evidence preserves the real provenance and synthetic context of the run.',
-        },
-        {
-          title: 'Code & documentation',
-          description:
-            'The source code and technical documentation remain private.',
-        },
-        {
-          title: 'Platform evolution',
-          description:
-            'Phase 4: CI/CD and expanded quality gates. Phase 5: observability.',
-        },
       ],
     },
     learning: {

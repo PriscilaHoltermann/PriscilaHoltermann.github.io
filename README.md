@@ -43,7 +43,7 @@ Os PDFs usam `content[lang].resume.summary`, as competências, a trajetória e a
 
 ### QAI Nexus no portfólio
 
-O QAI Nexus permanece em desenvolvimento, com as Phases 0–3 concluídas. Um cenário sintético validou API, interface e persistência local com evidências correlacionadas. Checks automatizados e telemetria estruturada local já existem; a Phase 4 ampliará CI/CD e quality gates, e a Phase 5 tratará de observabilidade.
+O MVP do QAI Nexus está concluído: uma execução real com dados sintéticos validou API, interface e persistência SQLite, com evidências correlacionadas. Quatro jobs de CI verificam código, fixture e dependências. A telemetria local e a consulta de eventos sintéticos no Grafana foram validadas; a Phase 5 mantém pendências de fechamento. Um RAG mínimo usa corpus sintético, embeddings Gemini e busca vetorial local, com referências e resposta de evidência insuficiente.
 
 O repositório técnico e o código-fonte do QAI Nexus são privados. A landing page apresenta um vídeo curto e um resumo sanitizado dos artefatos da mesma execução, sem IDs de workspaces, credenciais, endpoints privados, policies completas, ADRs ou detalhes internos reproduzíveis. As consultas SQLite exibidas no vídeo são conferências manuais; o resultado do agente de dados vem dos artefatos registrados.
 

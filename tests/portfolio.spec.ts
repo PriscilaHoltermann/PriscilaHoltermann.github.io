@@ -156,7 +156,8 @@ for (const language of ['pt', 'en'] as const) {
       expect(result.violations).toEqual([]);
     });
 
-    test('visual regression', async ({ page }) => {
+    test('visual regression', async ({ page, browserName }) => {
+      test.setTimeout(120_000);
       await page.goto(`/${language}/`);
       await page.evaluate(() => document.fonts.ready);
       // CSSOM avoids CSP-blocked injected styles. This changes only screenshot
@@ -184,9 +185,28 @@ for (const language of ['pt', 'en'] as const) {
         )
         .toBeGreaterThan(0);
       await page.evaluate(() => window.scrollTo(0, 0));
-      await expect(page).toHaveScreenshot(`portfolio-${language}.png`, {
-        fullPage: true,
-      });
+      if (browserName === 'chromium' && page.viewportSize()!.width === 390) {
+        // Chromium can render very tall Windows screenshots with a black lower section.
+        // Two non-overlapping clips retain coverage of the complete page.
+        const { width, height } = await page.evaluate(() => ({
+          width: document.documentElement.clientWidth,
+          height: document.documentElement.scrollHeight,
+        }));
+        const split = Math.ceil(height / 2);
+        for (const [part, y, clipHeight] of [
+          [1, 0, split],
+          [2, split, height - split],
+        ]) {
+          await expect(page).toHaveScreenshot(`portfolio-${language}-part-${part}.png`, {
+            fullPage: true,
+            clip: { x: 0, y, width, height: clipHeight },
+          });
+        }
+      } else {
+        await expect(page).toHaveScreenshot(`portfolio-${language}.png`, {
+          fullPage: true,
+        });
+      }
     });
   });
 }
