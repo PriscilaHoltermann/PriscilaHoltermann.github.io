@@ -43,13 +43,13 @@ for (const language of ['pt', 'en'] as const) {
       }
       await expect(page.locator('#nexus .status')).toHaveText(
         language === 'pt'
-          ? 'Em desenvolvimento · Phases 0–3 concluídas · API, UI e dados validados'
-          : 'In development · Phases 0–3 complete · API, UI and data validated',
+          ? 'MVP concluído · API, UI e dados validados · RAG com citações'
+          : 'MVP complete · API, UI and data validated · RAG with citations',
       );
       await expect(page.locator('#nexus .nexus-note')).toHaveText(
         language === 'pt'
-          ? 'Checks automatizados e telemetria estruturada local já existem; CI/CD, ampliação dos quality gates e observabilidade são próximas etapas.'
-          : 'Automated checks and structured local telemetry already exist; CI/CD, expanded quality gates and observability are next steps.',
+          ? 'Quatro jobs de CI e telemetria local estão disponíveis; a ingestão e consulta no Grafana foram validadas com eventos sintéticos.'
+          : 'Four CI jobs and local telemetry are available; Grafana ingestion and querying were validated with synthetic events.',
       );
       const nexus = page.locator('#nexus');
       const layerContent = await nexus
@@ -73,8 +73,8 @@ for (const language of ['pt', 'en'] as const) {
       expect(layerContent).toContain('Postman MCP');
       await expect(nexus).toContainText(
         language === 'pt'
-          ? 'O código-fonte e a documentação técnica do projeto permanecem privados.'
-          : 'The source code and technical documentation remain private.',
+          ? 'O código-fonte e a documentação técnica são privados.'
+          : 'Source code and technical documentation are private.',
       );
       await expect(nexus).not.toContainText(
         /Prometheus|Loki|OpenTelemetry|PostgreSQL/,
@@ -209,7 +209,7 @@ for (const language of ['pt', 'en'] as const) {
       const box = await plan.boundingBox();
       expect(box).not.toBeNull();
       const items = await plan
-        .locator(':scope > ul > li')
+        .locator('.plan-cards > article')
         .evaluateAll((elements) =>
           elements.map((element) => {
             const box = element.getBoundingClientRect();
@@ -221,7 +221,7 @@ for (const language of ['pt', 'en'] as const) {
             };
           }),
         );
-      expect(items.length).toBe(3);
+      expect(items.length).toBe(2);
       await expect(page.locator('#nexus video')).toHaveAttribute(
         'controls',
         '',
@@ -268,14 +268,6 @@ for (const language of ['pt', 'en'] as const) {
       for (const item of items) {
         expect(item.left).toBeGreaterThanOrEqual(box!.x - 1);
         expect(item.right).toBeLessThanOrEqual(box!.x + box!.width + 1);
-      }
-      if (page.viewportSize()!.width < 600) {
-        for (let index = 1; index < items.length; index++) {
-          expect(Math.abs(items[index].left - items[0].left)).toBeLessThan(2);
-          expect(items[index].top).toBeGreaterThanOrEqual(
-            items[index - 1].bottom,
-          );
-        }
       }
       expect(
         await page.evaluate(

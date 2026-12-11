@@ -23,12 +23,22 @@ const evidenceImage = `${import.meta.env.BASE_URL}images/nexus/nexus-deactivatio
     <span class="status">{t.nexus.status}</span>
   </div>
   <p class="nexus-description">{t.nexus.description}</p>
+  <h3>{label('Como funciona', 'How it works')}</h3>
+  <div class="flow-diagram" role="img" aria-label={label('Requisitos, orquestrador, especialistas e evidências; política determinística e aprovação humana protegem chamadas de ferramentas.', 'Requirements, orchestrator, specialists and evidence; deterministic policy and human approval protect tool calls.')}>
+    <svg class="architecture-map" viewBox="0 0 720 100" aria-hidden="true">
+      <g fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><rect x="10" y="20" width="145" height="60" rx="8"/><rect x="195" y="20" width="145" height="60" rx="8"/><rect x="380" y="20" width="150" height="60" rx="8"/><rect x="565" y="20" width="145" height="60" rx="8"/></g>
+      <g stroke="var(--muted)" stroke-width="2"><path d="M155 50h40m145 0h40m150 0h35M82.5 80v20M267.5 80v20M455 80v20M637.5 80v20"/></g>
+      <g fill="var(--text)" text-anchor="middle" font-size="15" font-family="var(--font-sans)"><text x="82" y="55">{label('Requisitos', 'Requirements')}</text><text x="267" y="55">{label('Orquestrador', 'Orchestrator')}</text><text x="455" y="55">{label('Especialistas', 'Specialists')}</text><text x="637" y="55">{label('Evidências', 'Evidence')}</text></g>
+    </svg>
+    <div class="mobile-flow" aria-hidden="true"><span>{label('Requisitos', 'Requirements')}</span><span>{label('Orquestrador', 'Orchestrator')}</span><span>{label('Especialistas', 'Specialists')}</span><span>{label('Evidências', 'Evidence')}</span></div>
+    <div class="policy-bar">{label('Policy Guard · aprovação humana — política determinística antes de cada chamada de ferramenta', 'Policy Guard · human approval — deterministic policy before every tool call')}</div>
+  </div>
   <div class="nexus-layout">
     <div class="nexus-architecture">
       <div class="architecture-label">
         {label(
-          'ARQUITETURA AGENTIC EM EVOLUÇÃO',
-          'EVOLVING AGENTIC ARCHITECTURE',
+          'ARQUITETURA AGENTIC',
+          'AGENTIC ARCHITECTURE',
         )}
       </div>
       <div class="nexus-core">
@@ -60,7 +70,7 @@ const evidenceImage = `${import.meta.env.BASE_URL}images/nexus/nexus-deactivatio
             aria-pressed={i === 0}
             aria-controls="node-detail"
           >
-            <span aria-hidden="true">{['◇', '⌘', '⌁', '◎'][i % 4]}</span>
+            <span aria-hidden="true">{['◇', '⌘', '⌁', '◎', '⬡'][i]}</span>
             {g.title}
           </button>
         ))}
@@ -77,95 +87,46 @@ const evidenceImage = `${import.meta.env.BASE_URL}images/nexus/nexus-deactivatio
         )}
       </p>
     </div>
-    <div class="nexus-plan">
-      <h3>{label('Da intenção à evidência.', 'From intent to evidence.')}</h3>
-      <ul>
-        {t.nexus.capabilities.map((c, i) => (
-          <li>
-            <h4>
-              {
-                [
-                  label('Fluxo validado', 'Validated flow'),
-                  label('O que já funciona', 'What works'),
-                  label('Governança', 'Governance'),
-                ][i]
-              }
-            </h4>
-            <p>{c}</p>
-            {i === 0 && (
-              <ol>
-                {t.nexus.flowSteps.map((step) => (
-                  <li>{step}</li>
-                ))}
-              </ol>
-            )}
-          </li>
-        ))}
-      </ul>
-      <p class="nexus-note">{t.nexus.note}</p>
-    </div>
   </div>
-  <div class="nexus-media">
-    <figure id="nexus-demo">
-      <video
-        controls
-        preload="none"
-        playsinline
-        poster={`${import.meta.env.BASE_URL}images/nexus/nexus-demo-cover.svg`}
-        aria-label={label(
-          'Demonstração da execução sintética QAI Nexus',
-          'QAI Nexus synthetic execution demo',
-        )}
-      >
-        <source
-          src={`${import.meta.env.BASE_URL}images/nexus/nexus-deactivation-demo.mp4`}
-          type="video/mp4"
-        />
-      </video>
-      <figcaption>
-        {label(
-          'Gravação da execução e evidências registradas. As consultas ao SQLite são manuais; o resultado do agente aparece separadamente. Use tela cheia para ampliar o vídeo.',
-          'Execution footage and recorded evidence. SQLite queries are manual checks; the agent result is shown separately. Use full screen to enlarge the video.',
-        )}
-      </figcaption>
-      <details class="nexus-transcript">
-        <summary>
-          {label('Ler transcrição do vídeo', 'Read video transcript')}
-        </summary>
-        <p>
-          {label(
-            'Filmagem: conferência manual do estado ativo, aprovação humana, verificação na interface e conferência manual do estado inativo. Evidências registradas: o resumo sanitizado do Postman MCP informa quatro requisições, oito asserções e resultado aprovado; o artefato independente do Data Validation Agent confirma o estado inativo no SQLite. A gravação não mostra a chamada JSON no Postman.',
-            'Footage: a manual check of the active state, human approval, UI verification and a manual check of the inactive state. Recorded evidence: the sanitized Postman MCP summary reports four requests, eight assertions and a passing result; the independent Data Validation Agent artifact confirms the inactive SQLite state. The recording does not show the Postman JSON call.',
-          )}
-        </p>
-      </details>
-    </figure>
-    <figure>
-      <a
-        href={evidenceImage}
-        aria-label={label(
-          'Ampliar evidências correlacionadas',
-          'Enlarge correlated evidence',
-        )}
-      >
-        <img
-          src={evidenceImage}
-          alt={label(
-            'Resumo sanitizado de evidências correlacionadas: API aprovada, interface inativa e SQLite inativo pelo agente de dados.',
-            'Sanitized correlated evidence: API passed, UI inactive and SQLite inactive as reported by the data agent.',
-          )}
-          loading="lazy"
-          width="1280"
-          height="720"
-        />
-      </a>
-      <figcaption>
-        {label(
-          'Trechos sanitizados da mesma execução. Selecione a imagem para ampliar.',
-          'Sanitized excerpts from the same run. Select the image to enlarge.',
-        )}
-      </figcaption>
-    </figure>
+  <div class="nexus-plan">
+    <h3>{label('Da intenção à evidência.', 'From intent to evidence.')}</h3>
+    <div class="flow-summary"><h4>{label('Fluxo validado', 'Validated flow')}</h4><p>{t.nexus.capabilities[0]}</p>
+      <ol class="flow-steps">{t.nexus.flowSteps.map((step) => <li>{step}</li>)}</ol>
+    </div>
+    <div class="plan-cards"><article><h4>{label('O que já funciona', 'What works')}</h4><p>{t.nexus.capabilities[1]}</p></article><article><h4>{label('Governança', 'Governance')}</h4><p>{t.nexus.capabilities[2]}</p></article></div>
+    <p class="nexus-note">{t.nexus.note}</p>
+  </div>
+  <h3>{label('Evidências', 'Evidence')}</h3>
+  <p class="private-note">{label('O código-fonte e a documentação técnica são privados.', 'Source code and technical documentation are private.')}</p>
+  <div class="evidence-grid">
+    <article class="evidence-card atlassian-card">
+      <h4>{label('Requisitos que viram plano — direto do Jira e do Confluence', 'Requirements into a plan — directly from Jira and Confluence')}</h4>
+      <span class="evidence-provenance">{label('Leitura real via Atlassian MCP · board do projeto QAI Nexus', 'Real reading via Atlassian MCP · QAI Nexus project board')}</span>
+      <p>{label('Os agentes leem issues do Jira e páginas do Confluence via Atlassian MCP e transformam requisito em contexto de teste: extração e validação de critérios de aceitação em BDD/Gherkin. Tudo é tratado como dado não confiável e validado deterministicamente antes de qualquer ação.', 'Agents read Jira issues and Confluence pages through Atlassian MCP and turn requirements into test context: extracting and validating acceptance criteria in BDD/Gherkin. Everything is treated as untrusted data and validated deterministically before any action.')}</p>
+      <div class="atlassian-evidence">
+        <figure><img src={`${import.meta.env.BASE_URL}images/nexus/jira-board-crop.png`} alt={label('Recorte do board do projeto com a fixture TodoMVC e itens de requisitos pós-MVP.', 'Cropped project board showing the TodoMVC fixture and post-MVP requirements items.')} loading="lazy" width="580" height="646" /></figure>
+        <div class="read-evidence"><h5>{label('O que os agentes extraíram das fontes', 'What agents extracted from the sources')}</h5><p>{label('Jira: critério de visibilidade da tarefa na interface.', 'Jira: criterion for task visibility in the interface.')}</p><p>{label('Confluence: mesmo critério com confirmação por screenshot e manifesto.', 'Confluence: the same criterion, confirmed with a screenshot and manifest.')}</p><p>{label('Contexto extraído: critério Given/When/Then validado como dado não confiável, escopo UI.', 'Extracted context: Given/When/Then criterion validated as untrusted data, UI scope.')}</p></div>
+      </div>
+    </article>
+    {t.nexus.evidence.map((item, i) => (
+      <article class="evidence-card" id={i === 0 ? 'nexus-demo' : undefined}>
+        <h4>{item.title}</h4>
+        <span class="evidence-provenance">{item.provenance}</span>
+        {i === 0 && <>
+          <video controls preload="none" playsinline poster={`${import.meta.env.BASE_URL}images/nexus/nexus-demo-cover.svg`} aria-label={label('Execução real com dados sintéticos', 'Real execution with synthetic data')}>
+            <source src={`${import.meta.env.BASE_URL}images/nexus/nexus-deactivation-demo.mp4`} type="video/mp4" />
+          </video>
+          <details class="nexus-transcript"><summary>{label('Ler transcrição do vídeo', 'Read video transcript')}</summary><p>{label('Conferência manual do estado ativo, aprovação humana, verificação na interface e conferência manual do estado inativo. O resumo do Postman registra quatro requisições e oito asserções; o agente de dados confirma o estado inativo no SQLite. A chamada JSON não aparece na gravação.', 'Manual active state check, human approval, UI verification and manual inactive state check. The Postman summary records four requests and eight assertions; the data agent confirms the inactive SQLite state. The JSON call is not shown in the recording.')}</p></details>
+          <div class="nexus-media"><a href={evidenceImage}><img src={evidenceImage} alt={label('Resumo sanitizado das evidências correlacionadas de API, interface e SQLite.', 'Sanitized summary of correlated API, UI and SQLite evidence.')} loading="lazy" width="1280" height="720" />{label('Ampliar evidências correlacionadas', 'Enlarge correlated evidence')}</a></div>
+        </>}
+        {i === 1 && <img src={`${import.meta.env.BASE_URL}images/nexus/grafana-synthetic.png`} alt={label('Quatro eventos sintéticos consultados no Grafana.', 'Four synthetic events queried in Grafana.')} loading="lazy" width="1292" height="179" />}
+        {i === 2 && <blockquote>“No sistema Aurora, uma tarefa nova começa com o status Pendente.”<br /><small>aurora-01 · manual-aurora-v1</small></blockquote>}
+        {i === 3 && <blockquote>“Evidência insuficiente nos trechos recuperados.”<br /><small>references: []</small></blockquote>}
+        {i === 4 && <div class="ci-badges" aria-label={label('Jobs de CI', 'CI jobs')}><span>deterministic-checks</span><span>customer-api-fixture</span><span>npm-dependency-audit</span><span>python-dependency-audit</span></div>}
+        {i === 5 && <code>JSONL → {label('consulta local', 'local query')}</code>}
+        <p>{item.caption}</p>
+      </article>
+    ))}
   </div>
   <p class="nexus-conversation">
     {label(
@@ -174,12 +135,52 @@ const evidenceImage = `${import.meta.env.BASE_URL}images/nexus/nexus-deactivatio
     )}{' '}
     <a href="#contact">{label('Vamos conversar', 'Let’s talk')} →</a>
   </p>
-  <div class="future-resources">
-    {t.nexus.resources.map((r) => (
-      <div>
-        <h3>{r.title}</h3>
-        <p>{r.description}</p>
-      </div>
-    ))}
-  </div>
 </section>
+
+<style>
+  .nexus-layout { display:block; }
+  .nexus-architecture { max-width:100%; }
+  .nexus-plan { margin:3rem 0; padding:0; }
+  .nexus-plan h3 { margin-bottom:1.25rem; }
+  .flow-summary { border-top:1px solid var(--line); padding-top:1.25rem; }
+  .flow-summary h4, .plan-cards h4 { margin:0 0 .4rem; }
+  .flow-summary p, .plan-cards p { margin:0; }
+  .nexus-plan .flow-steps { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.75rem; padding:0; margin:1rem 0 1.5rem; list-style:none; counter-reset:step; }
+  .flow-steps li { counter-increment:step; border-top:2px solid var(--accent); padding:.8rem .25rem 0 0; font-size:.9rem; overflow-wrap:anywhere; }
+  .flow-steps li::before { content:counter(step, decimal-leading-zero); display:block; color:var(--accent); font-size:.8rem; margin-bottom:.4rem; }
+  .plan-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; align-items:start; }
+  .plan-cards article { border:1px solid var(--line); border-radius:10px; padding:1.25rem; background:var(--surface); }
+  .mobile-flow { display:none; }
+  @media (max-width:600px) { .architecture-map { display:none !important; } .mobile-flow { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem .5rem; margin:0 0 1rem; } .mobile-flow span { position:relative; text-align:center; border:1px solid var(--accent); border-radius:7px; padding:.65rem .35rem; font-size:.9rem; } .mobile-flow span::after { content:""; position:absolute; top:100%; left:50%; height:1rem; border-left:2px solid var(--muted); } .policy-bar { margin:0 !important; } }
+  .policy-bar { border:1px solid var(--accent); color:var(--text); text-align:center; border-radius:8px; padding:1.1rem 1rem; margin:0 1.3889%; background:rgba(112,229,207,.07); }
+  .private-note { margin:.5rem 0 0; }
+  @media (max-width:760px) { .nexus-plan .flow-steps { grid-template-columns:repeat(2,minmax(0,1fr)); } .plan-cards { grid-template-columns:1fr; } }
+
+  .nexus-architecture, .nexus-plan { min-width: 0; }
+  .node-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .node-grid button { min-width: 0; overflow-wrap: anywhere; }
+
+  @media (max-width: 480px) { .node-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .architecture-map { display:block; width:100%; height:auto; margin:0; }
+  .flow-diagram { margin:1.5rem 0 3rem; }
+  #node-detail { min-height:0; }
+  .evidence-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 300px),1fr)); gap:1rem; margin:1.5rem 0 3rem; }
+  .evidence-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.25rem; min-width:0; overflow-wrap:anywhere; }
+  .atlassian-card { grid-column:1 / -1; }
+  .atlassian-card > p { margin: .9rem 0 0; }
+  .atlassian-evidence { display:grid; grid-template-columns:minmax(0, 330px) minmax(0, 1fr); gap:1.5rem; align-items:start; margin-top:1rem; }
+  .atlassian-evidence figure { margin:0; }
+  .atlassian-evidence figure img { margin:0; }
+  .atlassian-evidence figcaption, .read-evidence small { color:var(--muted); font-size:.85rem; }
+  .read-evidence { border-left:2px solid var(--accent); padding-left:1.25rem; }
+  .read-evidence h5 { margin:0 0 .8rem; font-size:1rem; }
+  .read-evidence p { margin:0 0 .8rem; }
+  @media (max-width:760px) { .atlassian-evidence { grid-template-columns:1fr; } }
+  .evidence-card h4 { margin:0 0 .5rem; font-size:1.1rem; }
+  .evidence-card video, .evidence-card img { width:100%; height:auto; margin:1rem 0; }
+  .evidence-provenance { display:inline-block; color:var(--accent); border:1px solid var(--accent); border-radius:99px; padding:.2rem .6rem; font-size:.8rem; }
+  .evidence-card code { display:block; margin:1rem 0; }
+  .evidence-card blockquote { border-left:3px solid var(--accent); margin:1rem 0; padding-left:1rem; }
+  .ci-badges { display:flex; flex-wrap:wrap; gap:.4rem; margin:1rem 0; }
+  .ci-badges span { border:1px solid var(--muted); border-radius:.4rem; padding:.2rem .45rem; font-size:.75rem; }
+</style>
