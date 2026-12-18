@@ -55,8 +55,8 @@ export const content = {
     about: {
       title: 'Da complexidade à inovação.',
       paragraphs: [
-        'Ajudo times de engenharia a resolver problemas complexos por meio de agentes de IA, automação inteligente e integração de sistemas, transformando processos fragmentados em soluções confiáveis, escaláveis e orientadas a resultados.',
-        'Desenvolvo arquiteturas agênticas com MCP, Context Engineering, Prompt Engineering e skills especializadas, conectando ferramentas, dados e regras de negócio para automatizar fluxos de trabalho, reduzir retrabalho e apoiar decisões técnicas.',
+        'Desenvolvo soluções de Engenharia de IA com agentes e integrações. No QAI Nexus, implementei orquestração, controles de execução, evidências correlacionadas e RAG mínimo.',
+        'Na TQI, desenvolvi uma solução corporativa com Kiro e MCP, publiquei no Git corporativo e capacitei profissionais de QA.',
         'Minha trajetória em Quality Engineering e sistemas críticos sustenta uma abordagem de Engenharia de IA fundamentada em qualidade, observabilidade, segurança e governança.',
         'Construo soluções que integram inteligência artificial ao ciclo de desenvolvimento de software, preservando o controle humano sobre decisões críticas e promovendo a evolução contínua dos processos de engenharia.',
       ],
@@ -238,14 +238,14 @@ export const content = {
               title: 'Quality & Automation Engineering',
               items: [
                 'Arquitetura e desenvolvimento de frameworks de automação com Cypress, Playwright e TypeScript.',
-                'Modernização de aproximadamente 30 features de uma estrutura legada Ruby/Cucumber para Playwright em 12 dias úteis.',
-                'Estratégia de qualidade orientada a riscos em sistemas financeiros e bancários críticos, incluindo 188 cenários planejados para o Helix SISBAJUD.',
+                'Migrei aproximadamente 30 features do Roadcard de Ruby/Cucumber para Playwright em 12 dias úteis.',
+                'Planejei 188 cenários para o Helix SISBAJUD, com estratégia de qualidade orientada a riscos em sistemas financeiros e bancários críticos.',
               ],
             },
             {
               title: 'Performance & Observability',
               items: [
-                'Estruturação de testes de performance com k6, contemplando processamento de aproximadamente 30 mil fretes em 60 minutos.',
+                'Estruturei testes de performance com k6, com aproximadamente 30 mil fretes processados em 60 minutos.',
                 'Investigação de gargalos e falhas sistêmicas através da correlação de APIs, SQL, microserviços, logs e métricas de observabilidade.',
                 'Colaboração com equipes de desenvolvimento, infraestrutura e produto para resolução de problemas técnicos e evolução da qualidade das soluções.',
               ],
@@ -440,7 +440,7 @@ export const content = {
           quality:
             'Análise no Sonar e aprovação consistente nos Quality Gates após a reformulação da arquitetura Cypress.',
           result:
-            'Emissão de duplicatas automatizada em cerca de 30 segundos, diante de 3–4 minutos manuais. Na ContaÁgil, criação de leads de ≈5 minutos para menos de 1 minuto.',
+            'Emissão de duplicatas automatizada em cerca de 30 segundos, diante de aproximadamente 5 minutos manuais. Na ContaÁgil, criação de leads de ≈5 minutos para menos de 1 minuto.',
           technologies: [
             'Cypress',
             'JavaScript',
@@ -601,12 +601,45 @@ export const content = {
         'Engenharia de IA aplicada, automação e qualidade de sistemas.',
     },
     resume: {
-      summary: [
-        'Ajudo times de engenharia a resolver problemas complexos por meio de agentes de IA, integração de sistemas e automação inteligente, reduzindo retrabalho e aumentando a eficiência dos processos de desenvolvimento de software.',
-        'AI Engineer e Senior QA Engineer com experiência na construção de soluções agênticas utilizando MCP, Context Engineering, Prompt Engineering e skills especializadas, aplicando princípios de governança e segurança.',
-        'Minha trajetória em arquitetura de automação, sistemas críticos, testes de APIs, performance e observabilidade permite desenvolver soluções de inteligência artificial conectadas às necessidades reais do negócio, com foco em confiabilidade, escalabilidade e qualidade.',
-      ],
-    },
+  "summary": [
+    "Desenvolvo soluções de Engenharia de IA com agentes, integrações e governança, apoiada por minha trajetória em Quality Engineering e SDET. Na TQI, construí uma solução corporativa com Kiro e MCP e atuei em automação, APIs, sistemas financeiros regulados e performance. No projeto autoral QAI Nexus, projetei e validei orquestração multiagente, evidências correlacionadas e RAG mínimo."
+  ],
+  "skills": [
+    "Engenharia de IA aplicada: Kiro, Codex, MCP, skills, steering documents, engenharia de contexto e prompt; integrações, controle de ferramentas e aprovação humana.",
+    "QAI Nexus — projeto autoral: TypeScript/Node.js, Orchestrator, especialistas e contratos tipados; Policy Guard, adapters MCP, FastAPI, OpenAPI, Postman, Playwright e SQLite.",
+    "Conhecimento e observabilidade no QAI Nexus: RAG com embeddings Gemini e busca vetorial local; proveniência de evidências, JSONL, OTLP, Grafana, GitHub Actions e auditoria de dependências.",
+    "Automação profissional: Playwright/TypeScript, Cypress/JavaScript, Robot Framework, Selenium e Python; POM, fixtures, bibliotecas próprias e configuração multiambiente.",
+    "APIs e dados: REST, SOAP, Postman, Swagger/OpenAPI, SQL, PostgreSQL, MySQL e DB2; validação de integrações e regras financeiras.",
+    "Qualidade e performance: estratégia orientada a riscos, BDD/Gherkin, Shift-Left, testes funcionais, de integração e E2E; k6, Locust e investigação com logs e métricas.",
+    "Ferramentas de trabalho: Jira, Confluence, Git, Sonar, AWS CloudWatch/ECS, Grafana e Splunk; formação contínua em segurança de APIs e cloud."
+  ],
+  "project": [
+    "Projetei e desenvolvi em TypeScript/Node.js um monólito modular com orquestração hierárquica, tarefas e contratos tipados para especialistas de API, UI e validação de dados.",
+    "Estruturei a delegação com responsabilidades separadas e contexto limitado para cada especialista, mantendo no Orchestrator a coordenação e correlação dos resultados.",
+    "Implementei Policy Guard, escopo restrito de ferramentas e alvos, menor privilégio e aprovação humana para mutações permitidas antes das chamadas externas.",
+    "Implementei adapters MCP e validei execução integrada real com dados sintéticos em Postman/API, Playwright/UI e SQLite somente leitura, produzindo evidências e relatório correlacionados.",
+    "Implementei RAG mínimo com corpus sintético, embeddings Gemini, índice vetorial JSON local e recuperação por similaridade de cosseno; demonstrei resposta com referência verificada e caso de evidência insuficiente.",
+    "Estruturei telemetria JSONL consultável localmente e validei ingestão OTLP e consulta no Grafana com eventos sintéticos; implementei quatro jobs de CI para código, fixture e auditoria de dependências."
+  ],
+  "experience": [
+    [
+      "Solução corporativa de IA — Desenvolvi solução baseada em agentes com Kiro e MCP, integrando Jira, Confluence, Postman e bancos; estruturei skills, steering documents e governança das atualizações. Publiquei no Git corporativo e capacitei outros QAs para dar continuidade ao uso após minha saída do projeto.",
+      "Roadcard, automação — Migrei Ruby/Cucumber/SitePrism para Playwright/TypeScript com POM, fixtures e configuração multiambiente; recuperei aproximadamente 30 features em 12 dias úteis, frente à estimativa inicial de cerca de 3 meses.",
+      "Roadcard, Payment Manager — Validei Pix, pagamentos e estados transacionais com SQL, considerando processamento assíncrono e jobs; investiguei logs no CloudWatch/ECS e identifiquei, reproduzi, documentei e escalei falha de idempotência.",
+      "Roadcard, performance — Desenhei cargas com k6 e investiguei gargalos com desenvolvimento e infraestrutura; após ajustes dos times, observei o processamento de aproximadamente 30 mil fretes em 60 minutos.",
+      "CRDC — Construí framework Cypress/JavaScript do zero e refatorei componentes para atender aos Sonar Quality Gates; automatizei a emissão de duplicatas, reduzindo o fluxo de aproximadamente 5 minutos manuais para cerca de 30 segundos.",
+      "Pamcary — Estruturei a documentação e conduzi o onboarding técnico de dois desenvolvedores seniores e um QA, preparando a continuidade do trabalho após minha saída do projeto.",
+      "C6 Bank, Helix SISBAJUD — Estruturei estratégia de qualidade e planejei 188 cenários priorizados por risco para integrações bancárias."
+    ],
+    [
+      "Fui responsável pela qualidade de produtos contábeis, financeiros e administrativos; participei de refinamentos e definição de critérios de aceite.",
+      "Construí do zero um framework de automação com Robot Framework e Selenium, organizando componentes reutilizáveis.",
+      "Desenvolvi biblioteca própria em Python para interação com aplicações e arquivos Windows.",
+      "Automatizei a criação de leads: o fluxo passou de aproximadamente 5 minutos manuais para menos de 1 minuto automatizado.",
+      "Validei APIs REST e SOAP com Postman e Swagger/OpenAPI, consultei dados em SQL e conferi conciliações e regras financeiras e contábeis."
+    ]
+  ]
+},
   },
   en: {
     lang: 'en',
@@ -1039,7 +1072,7 @@ export const content = {
           quality:
             'Sonar analysis and consistent Quality Gate approval after redesigning the Cypress architecture.',
           result:
-            'Automated receivables issuance took around 30 seconds, compared with 3–4 manual minutes. At ContaÁgil, lead creation went from ≈5 minutes to under 1 minute.',
+            'Automated receivables issuance took around 30 seconds, compared with approximately 5 manual minutes. At ContaÁgil, lead creation went from ≈5 minutes to under 1 minute.',
           technologies: [
             'Cypress',
             'JavaScript',
@@ -1199,12 +1232,45 @@ export const content = {
       sourceNote: 'Applied AI engineering, automation and system quality.',
     },
     resume: {
-      summary: [
-        'I help engineering teams solve complex problems through AI agents, systems integration and intelligent automation, reducing rework and improving the efficiency of software development processes.',
-        'AI Engineer and Senior QA Engineer experienced in building agentic solutions with MCP, Context Engineering, Prompt Engineering and specialised skills, applying governance and security principles.',
-        'My background in automation architecture, critical systems, API testing, performance and observability enables me to develop AI solutions grounded in real business needs, with a focus on reliability, scalability and quality.',
-      ],
-    },
+  "summary": [
+    "I build AI engineering solutions with agents, integrations and governance, drawing on my Quality Engineering and SDET background. At TQI, I built a corporate Kiro/MCP solution and worked across automation, APIs, regulated financial systems and performance. For my independent QAI Nexus project, I designed and validated multi-agent orchestration, correlated evidence and minimal RAG."
+  ],
+  "skills": [
+    "Applied AI engineering: Kiro, Codex, MCP, skills, steering documents, context and prompt engineering; integrations, tool controls and human approval.",
+    "QAI Nexus — independent project: TypeScript/Node.js, Orchestrator, specialists and typed contracts; Policy Guard, MCP adapters, FastAPI, OpenAPI, Postman, Playwright and SQLite.",
+    "Knowledge and observability in QAI Nexus: RAG with Gemini embeddings and local vector search; evidence provenance, JSONL, OTLP, Grafana, GitHub Actions and dependency audits.",
+    "Professional automation: Playwright/TypeScript, Cypress/JavaScript, Robot Framework, Selenium and Python; page object model, fixtures, custom libraries and multi-environment configuration.",
+    "APIs and data: REST, SOAP, Postman, Swagger/OpenAPI, SQL, PostgreSQL, MySQL and DB2; integration and financial-rule validation.",
+    "Quality and performance: risk-based strategy, BDD/Gherkin, Shift-Left, functional, integration and E2E testing; k6, Locust and investigation using logs and metrics.",
+    "Work and observability tools: Jira, Confluence, Git, Sonar, AWS CloudWatch/ECS, Grafana and Splunk; continued learning in API and cloud security."
+  ],
+  "project": [
+    "Designed and built a TypeScript/Node.js modular monolith with hierarchical orchestration, typed tasks and contracts for API, UI and data-validation specialists.",
+    "Structured delegation around separate responsibilities and bounded context for each specialist, with the Orchestrator coordinating and correlating results.",
+    "Implemented Policy Guard, restricted tool and target scopes, least privilege and human approval for permitted mutations before external calls.",
+    "Implemented MCP adapters and validated a real integrated run with synthetic data across Postman/API, Playwright/UI and read-only SQLite, producing correlated evidence and a report.",
+    "Implemented minimal RAG using a synthetic corpus, Gemini embeddings, a local JSON vector index and cosine similarity; demonstrated a referenced answer and an insufficient-evidence case.",
+    "Built locally queryable JSONL telemetry and validated OTLP ingestion and Grafana queries with synthetic events; implemented four CI jobs for code, fixture and dependency checks."
+  ],
+  "experience": [
+    [
+      "Corporate AI solution — Built an agent-based solution with Kiro and MCP, integrating Jira, Confluence, Postman and databases; structured skills, steering documents and update governance. Published it to corporate Git and trained other QA professionals to continue using it after my departure from the project.",
+      "Roadcard, automation — Migrated Ruby/Cucumber/SitePrism to Playwright/TypeScript with page objects, fixtures and multi-environment configuration; recovered approximately 30 features in 12 working days against an initial estimate of around 3 months.",
+      "Roadcard, Payment Manager — Validated Pix, payments and transaction states using SQL across asynchronous processing and jobs; investigated CloudWatch/ECS logs and identified, reproduced, documented and escalated an idempotency defect.",
+      "Roadcard, performance — Designed k6 workloads and investigated bottlenecks with development and infrastructure teams; after team adjustments, observed approximately 30,000 freight records processed in 60 minutes.",
+      "CRDC — Built a Cypress/JavaScript framework from scratch and refactored components to meet Sonar Quality Gates; automated receivables issuance, reducing the flow from approximately 5 manual minutes to around 30 seconds.",
+      "Pamcary — Structured documentation and led technical onboarding for two senior developers and a QA professional, preparing them to continue the work after my departure from the project.",
+      "C6 Bank, Helix SISBAJUD — Designed the quality strategy and planned 188 risk-prioritised scenarios for banking integrations."
+    ],
+    [
+      "Owned quality for accounting, financial and administrative products and participated in refinement and acceptance criteria.",
+      "Built a Robot Framework/Selenium automation framework from scratch with reusable components.",
+      "Developed a custom Python library for Windows applications and files.",
+      "Automated lead creation, reducing the specific flow from approximately five manual minutes to under one automated minute.",
+      "Validated REST and SOAP APIs with Postman and Swagger/OpenAPI, queried SQL data and checked reconciliations and financial and accounting rules."
+    ]
+  ]
+},
   },
 };
 
