@@ -440,7 +440,7 @@ export const content = {
           quality:
             'Análise no Sonar e aprovação consistente nos Quality Gates após a reformulação da arquitetura Cypress.',
           result:
-            'Emissão de duplicatas automatizada em cerca de 30 segundos, diante de 3–4 minutos manuais. Na ContaÁgil, criação de leads de ≈5 minutos para menos de 1 minuto.',
+            'Emissão de duplicatas automatizada em cerca de 30 segundos, diante de aproximadamente 5 minutos manuais. Na ContaÁgil, criação de leads de ≈5 minutos para menos de 1 minuto.',
           technologies: [
             'Cypress',
             'JavaScript',
@@ -602,7 +602,7 @@ export const content = {
     },
     resume: {
   "summary": [
-    "Desenvolvo soluções de Engenharia de IA com agentes, integrações e governança, apoiada por uma trajetória em Quality Engineering e SDET. Na TQI, construí uma solução corporativa com Kiro e MCP e atuei em automação, APIs, pagamentos e performance; no projeto autoral QAI Nexus, projetei e validei fluxos multiagente, evidências e RAG mínimo."
+    "Desenvolvo soluções de Engenharia de IA com agentes, integrações e governança, apoiada por minha trajetória em Quality Engineering e SDET. Na TQI, construí uma solução corporativa com Kiro e MCP e atuei em automação, APIs, sistemas financeiros regulados e performance. No projeto autoral QAI Nexus, projetei e validei orquestração multiagente, evidências correlacionadas e RAG mínimo."
   ],
   "skills": [
     "Engenharia de IA aplicada: Kiro, Codex, MCP, skills, steering documents, engenharia de contexto e prompt; integrações, controle de ferramentas e aprovação humana.",
@@ -623,12 +623,12 @@ export const content = {
   ],
   "experience": [
     [
-      "Solução corporativa de IA — Desenvolvi agente com Kiro e MCP, integrando Jira, Confluence, Postman e bancos; estruturei skills, steering documents e governança de atualizações. Publiquei no Git corporativo e capacitei profissionais de QA.",
-      "Roadcard, automação — Migrei Ruby/Cucumber/SitePrism para Playwright/TypeScript, com POM, fixtures e configuração multiambiente; recuperei aproximadamente 30 features em 12 dias úteis.",
+      "Solução corporativa de IA — Desenvolvi solução baseada em agentes com Kiro e MCP, integrando Jira, Confluence, Postman e bancos; estruturei skills, steering documents e governança das atualizações. Publiquei no Git corporativo e capacitei outros QAs para dar continuidade ao uso após minha saída do projeto.",
+      "Roadcard, automação — Migrei Ruby/Cucumber/SitePrism para Playwright/TypeScript com POM, fixtures e configuração multiambiente; recuperei aproximadamente 30 features em 12 dias úteis, frente à estimativa inicial de cerca de 3 meses.",
       "Roadcard, Payment Manager — Validei Pix, pagamentos e estados transacionais com SQL, considerando processamento assíncrono e jobs; investiguei logs no CloudWatch/ECS e identifiquei, reproduzi, documentei e escalei falha de idempotência.",
       "Roadcard, performance — Desenhei cargas com k6 e investiguei gargalos com desenvolvimento e infraestrutura; após ajustes dos times, observei o processamento de aproximadamente 30 mil fretes em 60 minutos.",
-      "CRDC — Construí framework Cypress/JavaScript do zero e refatorei componentes para os Sonar Quality Gates; automatizei a emissão de duplicatas.",
-      "Pamcary — Estruturei documentação e onboarding técnico para dois desenvolvedores seniores e um QA.",
+      "CRDC — Construí framework Cypress/JavaScript do zero e refatorei componentes para atender aos Sonar Quality Gates; automatizei a emissão de duplicatas, reduzindo o fluxo de aproximadamente 5 minutos manuais para cerca de 30 segundos.",
+      "Pamcary — Estruturei a documentação e conduzi o onboarding técnico de dois desenvolvedores seniores e um QA, preparando a continuidade do trabalho após minha saída do projeto.",
       "C6 Bank, Helix SISBAJUD — Estruturei estratégia de qualidade e planejei 188 cenários priorizados por risco para integrações bancárias."
     ],
     [
@@ -1072,7 +1072,7 @@ export const content = {
           quality:
             'Sonar analysis and consistent Quality Gate approval after redesigning the Cypress architecture.',
           result:
-            'Automated receivables issuance took around 30 seconds, compared with 3–4 manual minutes. At ContaÁgil, lead creation went from ≈5 minutes to under 1 minute.',
+            'Automated receivables issuance took around 30 seconds, compared with approximately 5 manual minutes. At ContaÁgil, lead creation went from ≈5 minutes to under 1 minute.',
           technologies: [
             'Cypress',
             'JavaScript',
@@ -1233,7 +1233,7 @@ export const content = {
     },
     resume: {
   "summary": [
-    "I build AI engineering solutions with agents, integrations and governance, grounded in a career in Quality Engineering and SDET. At TQI I developed a corporate Kiro/MCP solution and worked across automation, APIs, payments and performance; in my independent QAI Nexus project I designed and validated multi-agent workflows, evidence and minimal RAG."
+    "I build AI engineering solutions with agents, integrations and governance, drawing on my Quality Engineering and SDET background. At TQI, I built a corporate Kiro/MCP solution and worked across automation, APIs, regulated financial systems and performance. For my independent QAI Nexus project, I designed and validated multi-agent orchestration, correlated evidence and minimal RAG."
   ],
   "skills": [
     "Applied AI engineering: Kiro, Codex, MCP, skills, steering documents, context and prompt engineering; integrations, tool controls and human approval.",
@@ -1254,12 +1254,12 @@ export const content = {
   ],
   "experience": [
     [
-      "Corporate AI solution — Built a Kiro/MCP agent integrating Jira, Confluence, Postman and databases; structured skills, steering documents and update governance. Published it to corporate Git and trained QA professionals.",
-      "Roadcard, automation — Migrated Ruby/Cucumber/SitePrism to Playwright/TypeScript with page objects, fixtures and multi-environment configuration, recovering approximately 30 features in 12 working days.",
+      "Corporate AI solution — Built an agent-based solution with Kiro and MCP, integrating Jira, Confluence, Postman and databases; structured skills, steering documents and update governance. Published it to corporate Git and trained other QA professionals to continue using it after my departure from the project.",
+      "Roadcard, automation — Migrated Ruby/Cucumber/SitePrism to Playwright/TypeScript with page objects, fixtures and multi-environment configuration; recovered approximately 30 features in 12 working days against an initial estimate of around 3 months.",
       "Roadcard, Payment Manager — Validated Pix, payments and transaction states using SQL across asynchronous processing and jobs; investigated CloudWatch/ECS logs and identified, reproduced, documented and escalated an idempotency defect.",
       "Roadcard, performance — Designed k6 workloads and investigated bottlenecks with development and infrastructure teams; after team adjustments, observed approximately 30,000 freight records processed in 60 minutes.",
-      "CRDC — Built a Cypress/JavaScript framework from scratch, refactored components to meet Sonar Quality Gates and automated duplicate issuance.",
-      "Pamcary — Prepared documentation and technical onboarding for two senior developers and a QA professional.",
+      "CRDC — Built a Cypress/JavaScript framework from scratch and refactored components to meet Sonar Quality Gates; automated receivables issuance, reducing the flow from approximately 5 manual minutes to around 30 seconds.",
+      "Pamcary — Structured documentation and led technical onboarding for two senior developers and a QA professional, preparing them to continue the work after my departure from the project.",
       "C6 Bank, Helix SISBAJUD — Designed the quality strategy and planned 188 risk-prioritised scenarios for banking integrations."
     ],
     [

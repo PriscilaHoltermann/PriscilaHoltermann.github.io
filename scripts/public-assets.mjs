@@ -25,7 +25,7 @@ for (const lang of process.argv.includes('--social-only') ? [] : ['pt', 'en']) {
 <h2>${lang === 'pt' ? 'Competências técnicas' : 'Technical expertise'}</h2><ul>${t.resume.skills.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>
 <h2>${lang === 'pt' ? 'Projeto autoral' : 'Independent project'}</h2><article><h3>QAI Nexus</h3><ul>${t.resume.project.map((point) => `<li>${escape(point)}</li>`).join('')}</ul></article>
 <section class="experience"><h2>${lang === 'pt' ? 'Experiência profissional' : 'Professional experience'}</h2>${t.journey.items.map((j, index) => `<article><h3>${escape(j.company)} · ${escape(j.role)}</h3><p class="small">${escape(j.period)}</p><ul>${t.resume.experience[index].map((point) => `<li>${escape(point)}</li>`).join('')}</ul></article>`).join('')}
-<h2>${lang === 'pt' ? 'Formação' : 'Education'}</h2><p>${escape(t.learning.education)}</p>
+<h2>${lang === 'pt' ? 'Formação' : 'Education'}</h2><p><strong>${escape(t.learning.education)}</strong></p>
 <h2>${lang === 'pt' ? 'Cursos, badges e laboratórios' : 'Courses, badges and labs'}</h2><div class="courses">${t.learning.items.map((i) => `<article><h3>${escape(i.title)}</h3><p>${escape(i.provider)} · ${escape(i.status)}</p></article>`).join('')}</div>
 <h2>${lang === 'pt' ? 'Idiomas' : 'Languages'}</h2><p>${escape(t.learning.languages)}</p></section></body></html>`;
   await page.setContent(html);
