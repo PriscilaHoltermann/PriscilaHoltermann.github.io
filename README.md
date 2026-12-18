@@ -39,7 +39,7 @@ npm audit --audit-level=high
 
 `npm run assets` regenera os dois PDFs públicos e a imagem Open Graph a partir dos dados sanitizados. Execute novamente o build para copiar os arquivos para `dist/`. Revise os PDFs renderizados antes de publicar. `npm run format` organiza o código. As referências visuais foram geradas em Windows; valide diferenças de fontes/renderização antes de renovar snapshots. A atualização deliberada usa `npm run test:update`.
 
-Os PDFs usam `content[lang].resume.summary`, as competências, a trajetória e a formação compartilhadas com a landing page. O currículo inclui uma seção própria para o projeto autoral QAI Nexus. O gerador não utiliza documentos privados. A validação textual roda com `python scripts/validate-pdfs.py` em um ambiente com `pypdf`; gera texto extraído e `artifacts/pdf/validation.json`, conferindo páginas, ordem de leitura, headline, competências e links.
+Os PDFs usam os textos selecionados em `content[lang].resume`, os cargos e períodos da trajetória e a formação compartilhada com a landing page. O currículo inclui uma seção própria para o projeto autoral QAI Nexus. O gerador não utiliza documentos privados. A validação textual roda com `python scripts/validate-pdfs.py` em um ambiente com `pypdf`; gera texto extraído e `artifacts/pdf/validation.json`, conferindo páginas, ordem de leitura, headline, competências e links.
 
 ### QAI Nexus no portfólio
 
