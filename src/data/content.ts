@@ -55,8 +55,8 @@ export const content = {
     about: {
       title: 'Da complexidade à inovação.',
       paragraphs: [
-        'Ajudo times de engenharia a resolver problemas complexos por meio de agentes de IA, automação inteligente e integração de sistemas, transformando processos fragmentados em soluções confiáveis, escaláveis e orientadas a resultados.',
-        'Desenvolvo arquiteturas agênticas com MCP, Context Engineering, Prompt Engineering e skills especializadas, conectando ferramentas, dados e regras de negócio para automatizar fluxos de trabalho, reduzir retrabalho e apoiar decisões técnicas.',
+        'Desenvolvo soluções de Engenharia de IA com agentes e integrações. No QAI Nexus, implementei orquestração, controles de execução, evidências correlacionadas e RAG mínimo.',
+        'Na TQI, desenvolvi uma solução corporativa com Kiro e MCP, publiquei no Git corporativo e capacitei profissionais de QA.',
         'Minha trajetória em Quality Engineering e sistemas críticos sustenta uma abordagem de Engenharia de IA fundamentada em qualidade, observabilidade, segurança e governança.',
         'Construo soluções que integram inteligência artificial ao ciclo de desenvolvimento de software, preservando o controle humano sobre decisões críticas e promovendo a evolução contínua dos processos de engenharia.',
       ],
@@ -238,14 +238,14 @@ export const content = {
               title: 'Quality & Automation Engineering',
               items: [
                 'Arquitetura e desenvolvimento de frameworks de automação com Cypress, Playwright e TypeScript.',
-                'Modernização de aproximadamente 30 features de uma estrutura legada Ruby/Cucumber para Playwright em 12 dias úteis.',
-                'Estratégia de qualidade orientada a riscos em sistemas financeiros e bancários críticos, incluindo 188 cenários planejados para o Helix SISBAJUD.',
+                'Migrei aproximadamente 30 features do Roadcard de Ruby/Cucumber para Playwright em 12 dias úteis.',
+                'Planejei 188 cenários para o Helix SISBAJUD, com estratégia de qualidade orientada a riscos em sistemas financeiros e bancários críticos.',
               ],
             },
             {
               title: 'Performance & Observability',
               items: [
-                'Estruturação de testes de performance com k6, contemplando processamento de aproximadamente 30 mil fretes em 60 minutos.',
+                'Estruturei testes de performance com k6, com aproximadamente 30 mil fretes processados em 60 minutos.',
                 'Investigação de gargalos e falhas sistêmicas através da correlação de APIs, SQL, microserviços, logs e métricas de observabilidade.',
                 'Colaboração com equipes de desenvolvimento, infraestrutura e produto para resolução de problemas técnicos e evolução da qualidade das soluções.',
               ],
@@ -602,9 +602,23 @@ export const content = {
     },
     resume: {
       summary: [
-        'Ajudo times de engenharia a resolver problemas complexos por meio de agentes de IA, integração de sistemas e automação inteligente, reduzindo retrabalho e aumentando a eficiência dos processos de desenvolvimento de software.',
-        'AI Engineer e Senior QA Engineer com experiência na construção de soluções agênticas utilizando MCP, Context Engineering, Prompt Engineering e skills especializadas, aplicando princípios de governança e segurança.',
-        'Minha trajetória em arquitetura de automação, sistemas críticos, testes de APIs, performance e observabilidade permite desenvolver soluções de inteligência artificial conectadas às necessidades reais do negócio, com foco em confiabilidade, escalabilidade e qualidade.',
+        'Desenvolvo soluções de Engenharia de IA com agentes, integração de ferramentas e controles de execução. No projeto autoral QAI Nexus, implementei orquestração, evidências correlacionadas e RAG mínimo; minha base profissional em Quality Engineering e SDET abrange automação, APIs, dados e performance.',
+      ],
+      skills: [
+        'Projeto autoral: TypeScript, Node.js, agentes especialistas, contratos tipados, MCP, Policy Guard e aprovação humana.',
+        'Projeto autoral: RAG mínimo com embeddings Gemini, busca vetorial local; JSONL, OTLP e Grafana; GitHub Actions e auditoria de dependências.',
+        'Prática profissional: Playwright, Cypress, Robot Framework, Selenium, Python, APIs, SQL e k6; estratégia de testes, automação e investigação de performance.',
+        'Formação e laboratórios: segurança de APIs, cloud security, DevSecOps e agentes de IA.',
+      ],
+      project: [
+        'Desenvolvi o QAI Nexus em TypeScript/Node.js: Orchestrator e agentes limitados de API, UI e validação de dados somente leitura, com contratos tipados, MCP, Policy Guard e aprovação humana para mutações permitidas.',
+        'Validei execução real integrada com dados sintéticos em Postman/API, Playwright/UI e SQLite, com evidências correlacionadas.',
+        'Implementei RAG mínimo com corpus sintético, embeddings Gemini, índice JSON local e similaridade de cosseno; demonstrei resposta com referência verificada e caso de evidência insuficiente.',
+        'Estruturei telemetria JSONL consultável localmente e validei ingestão OTLP e consulta no Grafana com eventos sintéticos. Implementei quatro jobs de CI para verificações de código, fixture e dependências.',
+      ],
+      experience: [
+        ['Desenvolvi uma solução corporativa de agentes com Kiro e MCP; publiquei no Git corporativo e capacitei profissionais de QA.', 'Migrei aproximadamente 30 features do Roadcard de Ruby/Cucumber para Playwright em 12 dias úteis.', 'Estruturei testes de performance com k6: aproximadamente 30 mil fretes processados em 60 minutos; investiguei gargalos com logs, métricas e dados.', 'Planejei 188 cenários para o Helix SISBAJUD, orientados a riscos.'],
+        ['Desenvolvi automação com Robot Framework, Selenium e Python; no fluxo de criação de leads, reduzi o tempo de aproximadamente 5 minutos manuais para menos de 1 minuto automatizado.'],
       ],
     },
   },
@@ -1200,9 +1214,23 @@ export const content = {
     },
     resume: {
       summary: [
-        'I help engineering teams solve complex problems through AI agents, systems integration and intelligent automation, reducing rework and improving the efficiency of software development processes.',
-        'AI Engineer and Senior QA Engineer experienced in building agentic solutions with MCP, Context Engineering, Prompt Engineering and specialised skills, applying governance and security principles.',
-        'My background in automation architecture, critical systems, API testing, performance and observability enables me to develop AI solutions grounded in real business needs, with a focus on reliability, scalability and quality.',
+        'I build AI engineering solutions with agents, tool integrations and controlled execution. For my independent QAI Nexus project, I implemented orchestration, correlated evidence and minimal RAG, drawing on a professional Quality Engineering and SDET background in automation, APIs, data and performance.',
+      ],
+      skills: [
+        'Independent project: TypeScript, Node.js, specialist agents, typed contracts, MCP, Policy Guard and human approval.',
+        'Independent project: minimal RAG with Gemini embeddings and local vector search; JSONL, OTLP and Grafana; GitHub Actions and dependency audits.',
+        'Professional practice: Playwright, Cypress, Robot Framework, Selenium, Python, APIs, SQL and k6; test strategy, automation and performance investigation.',
+        'Education and labs: API security, cloud security, DevSecOps and AI agents.',
+      ],
+      project: [
+        'Built QAI Nexus in TypeScript/Node.js with an Orchestrator and bounded API, UI and read-only data validation agents, typed contracts, MCP, Policy Guard and human approval for permitted mutations.',
+        'Validated a real integrated run with synthetic data across Postman/API, Playwright/UI and SQLite, producing correlated evidence.',
+        'Implemented minimal RAG with a synthetic corpus, Gemini embeddings, a local JSON index and cosine similarity; demonstrated a referenced answer and an insufficient-evidence case.',
+        'Built locally queryable JSONL telemetry and validated OTLP ingestion and Grafana queries with synthetic events. Implemented four CI jobs for code, fixture and dependency checks.',
+      ],
+      experience: [
+        ['Built a corporate agent solution with Kiro and MCP, published it to corporate Git and trained QA professionals.', 'Migrated approximately 30 Roadcard features from Ruby/Cucumber to Playwright in 12 working days.', 'Designed k6 performance tests that processed approximately 30,000 freight records in 60 minutes and investigated bottlenecks using logs, metrics and data.', 'Planned 188 risk-based scenarios for Helix SISBAJUD.'],
+        ['Built automation with Robot Framework, Selenium and Python; reduced the specific lead-creation flow from approximately five manual minutes to under one automated minute.'],
       ],
     },
   },

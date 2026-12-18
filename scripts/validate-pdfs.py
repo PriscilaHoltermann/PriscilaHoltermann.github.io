@@ -15,9 +15,9 @@ for lang in ('pt', 'en'):
     normalized = re.sub(r'\s+', ' ', text)
     assert len(pages) == 2, f'{lang}: expected two pages, got {len(pages)}'
     assert 'AI Engineer & Senior QA Engineer' in normalized
-    assert 'QAI Nexus' not in text and 'QAI' not in text and 'Nexus' not in text
+    assert 'QAI Nexus' in text
     assert 'outubro de 2026' not in text and 'October 2026' not in text
-    for term in ('AI & Agentic Engineering', 'Context & Prompt Engineering', 'AI Governance', 'MCP', 'Kiro', 'Prompt Engineering', 'Context Engineering', 'Pamcary', 'Playwright', '188', '30', '60', 'B2'):
+    for term in ('MCP', 'Kiro', 'Playwright', '188', '30', '60', 'B2', 'Policy Guard', 'Gemini', 'SQLite', 'JSONL', 'OTLP', 'Grafana', 'GitHub Actions'):
         assert term in normalized, f'{lang}: missing {term}'
     assert not re.search(r'não há alegação|sem ganho percentual|contract ended|does not imply|not presented as', normalized, re.I)
     # The first page presents profile then expertise; page two starts experience.
@@ -25,7 +25,9 @@ for lang in ('pt', 'en'):
     skills = 'Competências técnicas' if lang == 'pt' else 'Technical expertise'
     experience = 'Experiência profissional' if lang == 'pt' else 'Professional experience'
     education = 'Formação' if lang == 'pt' else 'Education'
-    assert normalized.index(summary) < normalized.index(skills) < normalized.index(experience) < normalized.index(education)
+    project = 'Projeto autoral' if lang == 'pt' else 'Independent project'
+    assert normalized.index(summary) < normalized.index(skills) < normalized.index(project, normalized.index(skills) + len(skills)) < normalized.index(experience) < normalized.index(education, normalized.index(experience))
+    assert ('planejei 188' if lang == 'pt' else 'planned 188') in normalized.lower()
     assert experience in pages[1] and 'TQI' in pages[1] and 'ContaÁgil' in pages[1]
     links = [str(annotation.get_object().get('/A', {}).get('/URI', '')) for page in reader.pages for annotation in page.get('/Annots', [])]
     assert 'https://www.linkedin.com/in/priscila-holtermann' in links
